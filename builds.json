@@ -264,7 +264,7 @@
           {
             "name": "KernelSU-Next",
             "version": "v3.4.0",
-            "desc": "Менеджер root. В ядре legacy-ветка (не GKI) v3.4.0. Тег версии в Makefile ядра пока старый, поэтому менеджер может показывать у ядра v3.3.0",
+            "desc": "Менеджер root. Нужен именно v3.4.0: в ядре legacy-ветка v3.4.0, а менеджер v3.3.0 выдаёт ошибку. Проверено на устройстве",
             "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.4.0"
           },
           {
