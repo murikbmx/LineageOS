@@ -1,0 +1,164 @@
+{
+  "authors": [
+    { "name": "murikbmx", "url": "https://github.com/murikbmx" },
+    { "name": "Claude", "url": "https://claude.com/claude-code" }
+  ],
+  "github": "https://github.com/murikbmx",
+  "manifest": "https://github.com/murikbmx/android/tree/gmscompat",
+
+  "highlights": [
+    {
+      "title": "Sandboxed Google Play (gmscompat)",
+      "text": "Слой совместимости GmsCompat из GrapheneOS, перенесён на LineageOS 24.0. Сервисы Google Play ставятся как обычные приложения: без системных привилегий, в песочнице и по желанию. microG и подмена подписи для него удалены."
+    },
+    {
+      "title": "Root «из коробки» в ядре",
+      "text": "KernelSU-Next, SUSFS и NoMount встроены в ядро Xiaomi Pad 5. Для Pixel 8 есть отдельное ядро GKI 6.1.162-KSUN-SUSFS-NoMount."
+    },
+    {
+      "title": "Подписано личными ключами",
+      "text": "Сборки user, подписаны собственными ключами, тип сборки MODIFIED."
+    }
+  ],
+
+  "features": [
+    {
+      "group": "Google и приложения",
+      "items": [
+        "GmsCompat: Sandboxed Google Play (GrapheneOS), без microG",
+        "GboardWu вместо LatinIME, обновляется автоматически",
+        "GCam Photos Preview",
+        "Face unlock от crDroid (ParanoidSense)",
+        "Патчи подписи в «Для разработчиков» с таймером автоотключения"
+      ]
+    },
+    {
+      "group": "Экран блокировки и SystemUI",
+      "items": [
+        "Батарейное кольцо вокруг фронтальной камеры",
+        "Визуализатор музыки и обложка альбома на экране блокировки",
+        "Плитка музыкального плеера в быстрых настройках",
+        "Боковая панель у края экрана с мини-окнами",
+        "Эффект выключения экрана как у старого ЭЛТ-телевизора",
+        "Яркость фонарика: перетаскиванием плитки и кнопками громкости при выключенном экране",
+        "Тип сети над значком сигнала, значок LTE/4G и VoLTE",
+        "Подробности зарядки и звук окончания зарядки",
+        "Частота обновления экрана для каждого приложения"
+      ]
+    },
+    {
+      "group": "Лаунчер (Launcher3)",
+      "items": [
+        "Стили «Недавних»: iOS-стопка, карусель, пружинные анимации",
+        "Свободная RAM и «Очистить всё» волной",
+        "Папки и двухстрочные подписи в списке приложений",
+        "Переименование, скрытие и удаление приложений",
+        "Защита приложений через App Lock"
+      ]
+    },
+    {
+      "group": "Приложения",
+      "items": [
+        "Контакты: Material You, удаление дубликатов, экспорт и импорт через GitHub Gist",
+        "Сообщения: Material 3",
+        "Телефон: новые экраны входящего вызова и разговора, исправлена автозапись",
+        "Камера Aperture на Xiaomi Pad 5"
+      ]
+    },
+    {
+      "group": "Настройки и приватность",
+      "items": [
+        "Panic fingerprint",
+        "Резервная копия системных настроек в файл",
+        "Клонирование любых приложений",
+        "Пресеты частного DNS: AdGuard и Mullvad Adblock",
+        "Защита от кражи, отключение быстрых настроек на заблокированном экране",
+        "Google Sans в качестве системного шрифта",
+        "Новые рингтоны, будильники и звуки уведомлений"
+      ]
+    }
+  ],
+
+  "devices": [
+    {
+      "id": "shiba",
+      "name": "Google Pixel 8",
+      "codename": "shiba",
+      "soc": "Google Tensor G3",
+      "rom": {
+        "name": "LineageOS 24.0",
+        "status": "Работает",
+        "builds": [
+          {
+            "version": "lineage-24.0-20261203-shiba-signed",
+            "date": "2026-12-03",
+            "size": "1,34 ГиБ",
+            "type": "user · подписано",
+            "url": "https://github.com/murikbmx/LineageOS/releases/download/20261203/lineage-24.0-20261203-shiba-signed.zip",
+            "sha256": "06cbf07eb68ab1ec44d0cd99e7d6665f844fec1bb21e5551086184cd0b178b6b",
+            "changelog": [
+              "Декабрьский патч безопасности 2026-12",
+              "Sandboxed Google Play (gmscompat) вместо microG",
+              "Face unlock ParanoidSense",
+              "Режим медленной зарядки (5 В, до 2 А)",
+              "Батарейное кольцо вокруг камеры"
+            ]
+          }
+        ]
+      },
+      "kernel": {
+        "name": "GKI 6.1.162-KSUN-SUSFS-NoMount",
+        "version": "6.1.162",
+        "note": "Прошивка идёт со стоковым ядром GKI 6.1.162. Ядро с root ставится отдельно.",
+        "features": ["KernelSU-Next", "SUSFS", "NoMount"],
+        "source": "https://github.com/murikbmx/android_device_google_shiba_GKI-6.1.162",
+        "builds": []
+      },
+      "links": [
+        { "title": "Device tree", "url": "https://github.com/murikbmx/android_device_google_shusky/tree/gmscompat" },
+        { "title": "Ядро GKI", "url": "https://github.com/murikbmx/android_device_google_shiba_GKI-6.1.162" }
+      ]
+    },
+    {
+      "id": "nabu",
+      "name": "Xiaomi Pad 5",
+      "codename": "nabu",
+      "soc": "Snapdragon 860 (sm8150)",
+      "rom": {
+        "name": "LineageOS 24.0",
+        "status": "Работает",
+        "builds": [
+          {
+            "version": "lineage-24.0-20261203-nabu-signed",
+            "date": "2026-12-03",
+            "size": "1,33 ГиБ",
+            "type": "user · подписано",
+            "url": "https://github.com/murikbmx/LineageOS/releases/download/20261203/lineage-24.0-20261203-nabu-signed.zip",
+            "sha256": "7b127d84ff7a748071a08698ca14c23af320f6358d15df4271e2fc0f5ada7a0c",
+            "changelog": [
+              "Декабрьский патч безопасности 2026-12",
+              "Sandboxed Google Play (gmscompat)",
+              "Программный face unlock",
+              "Камера Aperture",
+              "NoMount 2.3.1 и хук fstat для KernelSU",
+              "Управление зарядкой Lineage Health"
+            ]
+          }
+        ]
+      },
+      "kernel": {
+        "name": "Linux 4.14.357 KSUN-SUSFS-NoMount",
+        "version": "4.14.357",
+        "note": "Ядро встроено в прошивку, отдельно ставить его не нужно.",
+        "features": ["KernelSU-Next", "SUSFS v2.3.0", "NoMount v2.3.1", "Двойной тап для пробуждения (NT36523)"],
+        "source": "https://github.com/murikbmx/android_kernel_xiaomi_sm8150",
+        "builds": []
+      },
+      "links": [
+        { "title": "Device tree", "url": "https://github.com/murikbmx/android_device_xiaomi_nabu" },
+        { "title": "Vendor", "url": "https://github.com/murikbmx/android_vendor_xiaomi_nabu" },
+        { "title": "Ядро", "url": "https://github.com/murikbmx/android_kernel_xiaomi_sm8150" }
+      ]
+    }
+  ]
+}

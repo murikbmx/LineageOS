@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LineageOS 24.0 — сборки и ядра от murikbmx и Claude</title>
+<meta name="description" content="Неофициальные сборки LineageOS 24.0 и ядра с KernelSU-Next, SUSFS и NoMount и Sandboxed Google Play (gmscompat) для Pixel 8 (shiba) и Xiaomi Pad 5 (nabu).">
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --panel2: #1c2230; --line: #2a3140;
+    --text: #e6edf3; --muted: #8b949e; --accent: #167c80; --accent2: #2ec4b6;
+    --warn: #d29922; --radius: 14px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --panel: #ffffff; --panel2: #f0f3f6; --line: #d0d7de;
+            --text: #1f2328; --muted: #59636e; --accent2: #0f766e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  header { padding: 56px 0 28px; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+          background: var(--accent); color: #fff; font-weight: 800; font-size: 22px; }
+  h1 { margin: 0; font-size: clamp(26px, 4vw, 36px); letter-spacing: -.02em; }
+  .lead { color: var(--muted); margin: 12px 0 0; max-width: 680px; }
+  nav.tabs { display: flex; gap: 8px; margin-top: 24px; flex-wrap: wrap; }
+  nav.tabs button { background: var(--panel); color: var(--text); border: 1px solid var(--line);
+          padding: 8px 16px; border-radius: 999px; cursor: pointer; font: inherit; }
+  nav.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  main.wrap { padding: 32px 20px 48px; display: grid; gap: 28px; }
+  .device { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .device-head { padding: 22px 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+          border-bottom: 1px solid var(--line); }
+  .device-head h2 { margin: 0; font-size: 22px; }
+  .meta { color: var(--muted); font-size: 14px; }
+  code, .mono { font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; font-size: .92em; }
+  .links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .col { padding: 22px 24px; }
+  .col + .col { border-left: 1px solid var(--line); }
+  @media (max-width: 760px) { .col + .col { border-left: 0; border-top: 1px solid var(--line); } }
+  .col h3 { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .col .title { font-size: 18px; font-weight: 650; margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .chip { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: var(--panel2);
+          border: 1px solid var(--line); }
+  .status { color: var(--accent2); }
+
+  .build { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 10px; background: var(--panel2); }
+  .build-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .build .ver { font-weight: 650; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 6px; background: var(--accent); color: #fff; margin-left: 6px; }
+  .btn { display: inline-block; padding: 7px 14px; border-radius: 8px; background: var(--accent); color: #fff !important;
+         font-weight: 600; font-size: 14px; }
+  .btn:hover { text-decoration: none; filter: brightness(1.1); }
+  .sha { color: var(--muted); font-size: 12px; word-break: break-all; margin-top: 6px; }
+  details { margin-top: 8px; font-size: 14px; }
+  details ul { margin: 6px 0 0; padding-left: 20px; }
+  .empty { color: var(--muted); font-size: 14px; padding: 12px 0 0; }
+
+  section.info { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+  section.info h2 { margin-top: 0; font-size: 20px; }
+  ol li { margin-bottom: 6px; }
+  .note { border-left: 3px solid var(--warn); padding: 8px 14px; background: var(--panel2); border-radius: 0 8px 8px 0; font-size: 14px; }
+  .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .hl { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .hl:first-child { border-color: var(--accent); }
+  .hl h3 { margin: 0 0 6px; font-size: 16px; }
+  .hl p { margin: 0; color: var(--muted); font-size: 14px; }
+  .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px 28px; }
+  .feat-grid h3 { font-size: 15px; margin: 12px 0 4px; }
+  .feat-grid ul { margin: 0; padding-left: 20px; font-size: 14px; }
+  .knote { font-size: 13.5px; color: var(--muted); margin: -4px 0 12px; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">L</div>
+      <div>
+        <h1>LineageOS 24.0</h1>
+        <div class="meta">Неофициальные сборки и ядра от <span id="authors"><a href="https://github.com/murikbmx">murikbmx</a> и Claude</span></div>
+      </div>
+    </div>
+    <p class="lead">LineageOS 24.0 с <b>Sandboxed Google Play (gmscompat)</b> из GrapheneOS и ядра с
+      <b>KernelSU-Next</b>, <b>SUSFS</b> и <b>NoMount</b>. Выбери устройство, скачай последнюю сборку и сверь контрольную сумму.</p>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="highlights" id="highlights"></div>
+  <div id="devices"></div>
+  <section class="info" id="features" hidden>
+    <h2>Что изменено по сравнению с LineageOS</h2>
+    <div class="feat-grid" id="feat-grid"></div>
+    <p class="meta" id="manifest-link"></p>
+  </section>
+
+  <section class="info" id="install">
+    <h2>Установка</h2>
+    <ol>
+      <li>Сделай резервную копию данных. Нужен разблокированный загрузчик.</li>
+      <li>Прошивка: загрузись в recovery → <i>Apply update → Apply from ADB</i> → <code>adb sideload lineage-24.0-*.zip</code>.</li>
+      <li>Ядро (AnyKernel3): прошей zip через recovery или менеджер KernelSU-Next / Kernel Flasher.</li>
+      <li>Google Play: установи Google Play Services, Google Services Framework и Play Store как обычные приложения. GmsCompat запустит их в песочнице без системных прав.</li>
+      <li>Для root поставь приложение <a href="https://github.com/KernelSU-Next/KernelSU-Next/releases">KernelSU-Next</a>.</li>
+    </ol>
+    <p class="note">Это неофициальные сборки. Всё, что ты прошиваешь, — на свой риск. Сверяй SHA-256 перед установкой.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Сделано <span id="footer-authors">murikbmx и Claude</span>.
+    GmsCompat — проект GrapheneOS. LineageOS — товарный знак LineageOS LLC. Этот сайт не связан с проектами LineageOS и GrapheneOS.
+    · <a href="https://github.com/murikbmx/LineageOS">Исходники сайта</a>
+  </div>
+</footer>
+
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function buildList(builds, kind) {
+  if (!builds || !builds.length) return `<div class="empty">Сборок пока нет — скоро появятся.</div>`;
+  return builds.map((b, i) => `
+    <div class="build">
+      <div class="build-top">
+        <div>
+          <span class="ver">${esc(b.version)}</span>${i === 0 ? '<span class="badge">последняя</span>' : ''}
+          <div class="meta">${esc(b.date)}${b.size ? " · " + esc(b.size) : ""}${b.type ? " · " + esc(b.type) : ""}</div>
+        </div>
+        ${b.url ? `<a class="btn" href="${esc(b.url)}">Скачать</a>` : ""}
+      </div>
+      ${b.sha256 ? `<div class="sha mono">SHA-256: ${esc(b.sha256)}</div>` : ""}
+      ${b.changelog && b.changelog.length ? `<details ${i === 0 ? "open" : ""}><summary>Изменения</summary>
+        <ul>${b.changelog.map(c => `<li>${esc(c)}</li>`).join("")}</ul></details>` : ""}
+    </div>`).join("");
+}
+
+function render(data) {
+  if (data.authors) {
+    const html = data.authors.map(a => a.url ? `<a href="${esc(a.url)}">${esc(a.name)}</a>` : esc(a.name)).join(" и ");
+    document.getElementById("authors").innerHTML = html;
+    document.getElementById("footer-authors").innerHTML = html;
+  }
+  document.getElementById("highlights").innerHTML = (data.highlights || [])
+    .map(h => `<div class="hl"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join("");
+  if (data.features && data.features.length) {
+    document.getElementById("features").hidden = false;
+    document.getElementById("feat-grid").innerHTML = data.features.map(g =>
+      `<div><h3>${esc(g.group)}</h3><ul>${g.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+    if (data.manifest) document.getElementById("manifest-link").innerHTML =
+      `Манифест: <a href="${esc(data.manifest)}">murikbmx/android (ветка gmscompat)</a>`;
+  }
+  const tabs = document.getElementById("tabs");
+  const root = document.getElementById("devices");
+  root.style.display = "grid"; root.style.gap = "28px";
+
+  root.innerHTML = data.devices.map(d => `
+    <article class="device" id="${esc(d.id)}" data-id="${esc(d.id)}">
+      <div class="device-head">
+        <div>
+          <h2>${esc(d.name)} <span class="meta mono">(${esc(d.codename)})</span></h2>
+          <div class="meta">${esc(d.soc)}</div>
+        </div>
+        <div class="links">${(d.links || []).map(l => `<a href="${esc(l.url)}">${esc(l.title)} ↗</a>`).join("")}</div>
+      </div>
+      <div class="cols">
+        <div class="col">
+          <h3>Прошивка</h3>
+          <div class="title">${esc(d.rom.name)}</div>
+          ${d.rom.status ? `<div class="chips"><span class="chip status">● ${esc(d.rom.status)}</span></div>` : ""}
+          ${buildList(d.rom.builds)}
+        </div>
+        <div class="col">
+          <h3>Ядро</h3>
+          <div class="title mono">${esc(d.kernel.name)}</div>
+          <div class="chips">${(d.kernel.features || []).map(f => `<span class="chip">${esc(f)}</span>`).join("")}</div>
+          ${d.kernel.note ? `<p class="knote">${esc(d.kernel.note)}</p>` : ""}
+          ${d.kernel.builds && d.kernel.builds.length ? buildList(d.kernel.builds) : (d.kernel.note ? "" : buildList([]))}
+        </div>
+      </div>
+    </article>`).join("");
+
+  const all = [{ id: "all", name: "Все устройства" }, ...data.devices];
+  tabs.innerHTML = all.map(d => `<button data-id="${esc(d.id)}">${esc(d.name)}</button>`).join("");
+  const select = id => {
+    tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === id));
+    root.querySelectorAll(".device").forEach(el => el.hidden = id !== "all" && el.dataset.id !== id);
+    history.replaceState(null, "", id === "all" ? location.pathname : "#" + id);
+  };
+  tabs.onclick = e => { if (e.target.dataset.id) select(e.target.dataset.id); };
+  const hash = location.hash.slice(1);
+  select(data.devices.some(d => d.id === hash) ? hash : "all");
+}
+
+fetch("builds.json", { cache: "no-cache" })
+  .then(r => r.json())
+  .then(render)
+  .catch(() => {
+    document.getElementById("devices").innerHTML =
+      '<p class="note">Не удалось загрузить builds.json. Открой сайт через веб-сервер (GitHub Pages или <code>python3 -m http.server</code>).</p>';
+  });
+</script>
+</body>
+</html>
