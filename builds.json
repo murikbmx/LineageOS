@@ -237,7 +237,7 @@
         "version": "4.14.357",
         "note": "Это же ядро уже встроено в прошивку от 2026-12-03. Отдельный zip пригодится, чтобы вернуть ядро после другого ядра или обновить только его. Прошивается через AnyKernel3: заменяет ядро в boot, dtb в vendor_boot и dtbo.",
         "features": [
-          "KernelSU-Next v3.3.0 (legacy)",
+          "KernelSU-Next v3.4.0 (legacy)",
           "SUSFS v2.3.0 (NON-GKI)",
           "NoMount v2.3.1",
           "Двойной тап для пробуждения (NT36523)"
@@ -256,16 +256,16 @@
               "Хук fstat для внедрения init.rc KernelSU",
               "NoMount обновлён до v2.3.1",
               "Тач NT36523: двойной тап для пробуждения",
-              "KernelSU-Next legacy v3.3.0, SUSFS v2.3.0"
+              "KernelSU-Next legacy v3.4.0, SUSFS v2.3.0"
             ]
           }
         ],
         "modules": [
           {
             "name": "KernelSU-Next",
-            "version": "v3.3.0",
-            "desc": "Менеджер root. В ядре legacy-ветка (не GKI) v3.3.0",
-            "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.3.0"
+            "version": "v3.4.0",
+            "desc": "Менеджер root. В ядре legacy-ветка (не GKI) v3.4.0. Тег версии в Makefile ядра пока старый, поэтому менеджер может показывать у ядра v3.3.0",
+            "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.4.0"
           },
           {
             "name": "SUSFS",
