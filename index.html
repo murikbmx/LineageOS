@@ -84,7 +84,7 @@
            padding-top: 10px; border-top: 1px dashed var(--line); font-size: 14px; }
   .btn2 { background: transparent; color: var(--accent2) !important; border: 1px solid var(--accent); padding: 5px 12px; white-space: nowrap; }
   .mod { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
-  .mod-links { display: flex; gap: 10px; align-items: center; font-size: 13px; }
+  .mod-links { display: flex; gap: 8px; align-items: center; font-size: 13px; flex-wrap: wrap; justify-content: flex-end; }
   details.install { border-top: 1px solid var(--line); padding: 16px 24px; margin: 0; }
   details.install summary { cursor: pointer; font-weight: 650; font-size: 16px; }
   details.install ol { margin-top: 12px; }
@@ -243,8 +243,9 @@ function render(data) {
           ${d.kernel.modules ? `<h3 style="margin-top:20px">Модули для root на ${esc(d.name)}</h3>
             ${d.kernel.modules.map(m => `<div class="mod"><div><b>${esc(m.name)}</b> <span class="meta mono">${esc(m.version)}</span>
               <div class="meta">${esc(m.desc)}</div></div>
-              <div class="mod-links">${m.url2 ? `<a href="${esc(m.url2)}">${esc(m.url2title)} ↗</a>` : ""}
-              <a class="btn btn2" href="${esc(m.url)}">Скачать ↗</a></div></div>`).join("")}` : ""}
+              <div class="mod-links">${m.variants
+                ? m.variants.map(v => `<a class="btn btn2" href="${esc(v.url)}">${esc(v.title)} ↓</a>`).join("")
+                : `${m.url2 ? `<a href="${esc(m.url2)}">${esc(m.url2title)} ↗</a>` : ""}<a class="btn btn2" href="${esc(m.url)}">Скачать ↗</a>`}</div></div>`).join("")}` : ""}
         </div>
       </div>
       ${d.install ? `<details class="install" id="install-${esc(d.id)}"><summary>Инструкция по установке на ${esc(d.name)}</summary>

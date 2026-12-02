@@ -150,10 +150,18 @@
           {
             "name": "KernelSU-Next",
             "version": "dev c0f28980",
-            "desc": "Менеджер root из CI. В ядре zum dev-версия KernelSU-Next от 2026-12-02 (новее релиза v3.4.2, код версии 33756), поэтому нужен менеджер dev-сборки, а не релиз",
+            "desc": "Менеджер root из CI. В ядре zum dev-версия KernelSU-Next от 2026-12-02 (новее релиза v3.4.2, код версии 33756), поэтому нужен менеджер dev-сборки, а не релиз. Spoofed-версия маскирует менеджер под другое приложение, чтобы его не находили приложения, которые ищут root. CI-сборки хранятся до 2027-03-02",
             "url": "https://nightly.link/KernelSU-Next/KernelSU-Next/actions/runs/46905194629/manager.zip",
-            "url2": "https://nightly.link/KernelSU-Next/KernelSU-Next/workflows/build-manager-ci/dev/manager.zip",
-            "url2title": "Свежий dev"
+            "variants": [
+              {
+                "title": "Обычный",
+                "url": "https://nightly.link/KernelSU-Next/KernelSU-Next/actions/runs/46905194629/manager.zip"
+              },
+              {
+                "title": "Spoofed",
+                "url": "https://nightly.link/KernelSU-Next/KernelSU-Next/actions/runs/46905194629/manager-spoofed.zip"
+              }
+            ]
           },
           {
             "name": "SUSFS",
@@ -264,8 +272,18 @@
           {
             "name": "KernelSU-Next",
             "version": "v3.4.0",
-            "desc": "Менеджер root. Нужен именно v3.4.0: в ядре legacy-ветка v3.4.0, а менеджер v3.3.0 выдаёт ошибку. Проверено на устройстве",
-            "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.4.0"
+            "desc": "Менеджер root. Нужен именно v3.4.0: в ядре legacy-ветка v3.4.0, а менеджер v3.3.0 выдаёт ошибку. Проверено на устройстве. Spoofed-версия маскирует менеджер под другое приложение, чтобы его не находили приложения, которые ищут root",
+            "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.4.0",
+            "variants": [
+              {
+                "title": "Обычный APK",
+                "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.0/KernelSU_Next_v3.4.0_33294-release.apk"
+              },
+              {
+                "title": "Spoofed APK",
+                "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.0/KernelSU_Next_v3.4.0-spoofed_33294-release.apk"
+              }
+            ]
           },
           {
             "name": "SUSFS",
