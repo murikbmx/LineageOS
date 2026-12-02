@@ -5,6 +5,14 @@
 
 Сайт: https://murikbmx.github.io/LineageOS/
 
+## Полный ченжлог
+
+`changelog.html` читает `changelog.json`. Обновить после новых коммитов:
+
+```sh
+python3 scripts/gen-changelog.py /mnt/android/los24 > changelog.json
+```
+
 ## Как добавить сборку
 
 1. Загрузи zip в [GitHub Releases](https://github.com/murikbmx/LineageOS/releases).

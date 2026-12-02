@@ -78,6 +78,16 @@
   .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px 28px; }
   .feat-grid h3 { font-size: 15px; margin: 12px 0 4px; }
   .feat-grid ul { margin: 0; padding-left: 20px; font-size: 14px; }
+  pre.code { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+             overflow-x: auto; font: 13.5px/1.5 ui-monospace, "JetBrains Mono", Consolas, monospace; }
+  .extra { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-top: 10px;
+           padding-top: 10px; border-top: 1px dashed var(--line); font-size: 14px; }
+  .btn2 { background: transparent; color: var(--accent2) !important; border: 1px solid var(--accent); padding: 5px 12px; white-space: nowrap; }
+  .mod { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .mod-links { display: flex; gap: 10px; align-items: center; font-size: 13px; }
+  details.install { border-top: 1px solid var(--line); padding: 16px 24px; margin: 0; }
+  details.install summary { cursor: pointer; font-weight: 650; font-size: 16px; }
+  details.install ol { margin-top: 12px; }
   .knote { font-size: 13.5px; color: var(--muted); margin: -4px 0 12px; }
   footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
 </style>
@@ -95,32 +105,61 @@
     <p class="lead">LineageOS 24.0 с <b>Sandboxed Google Play (gmscompat)</b> из GrapheneOS и ядра с
       <b>KernelSU-Next</b>, <b>SUSFS</b> и <b>NoMount</b>. Выбери устройство, скачай последнюю сборку и сверь контрольную сумму.</p>
     <nav class="tabs" id="tabs"></nav>
+    <p class="meta" style="margin:14px 0 0"><a href="changelog.html">Полный ченжлог</a> · <a href="#install">Установка</a> · <a href="#gapps">Сервисы Google</a></p>
   </div>
 </header>
 
 <main class="wrap">
   <div class="highlights" id="highlights"></div>
   <div id="devices"></div>
-  <section class="info" id="modules" hidden>
-    <h2>Модули для root</h2>
-    <p class="meta">Подходят к обоим ядрам. Ставятся через приложение KernelSU-Next.</p>
-    <div class="highlights" id="mod-grid"></div>
-  </section>
   <section class="info" id="features" hidden>
     <h2>Что изменено по сравнению с LineageOS</h2>
     <div class="feat-grid" id="feat-grid"></div>
     <p class="meta" id="manifest-link"></p>
   </section>
 
-  <section class="info" id="install">
-    <h2>Установка</h2>
+  <section class="info" id="gapps">
+    <h2>Сервисы Google (Sandboxed Google Play)</h2>
+    <p>В прошивке нет Google-приложений, только слой совместимости GmsCompat. Сервисы Google ставятся как обычные приложения и работают в песочнице без системных прав.
+      Нужны три APK, подписанные Google. Бери вариант <b>arm64-v8a</b>, <b>nodpi</b>, совместимый с Android 17:</p>
+    <div class="highlights">
+      <div class="hl"><h3>1. Google Services Framework</h3><p class="mono">com.google.android.gsf</p>
+        <p style="margin-top:10px"><a class="btn" href="https://www.apkmirror.com/apk/google-inc/google-services-framework/">APKMirror ↗</a></p></div>
+      <div class="hl"><h3>2. Сервисы Google Play</h3><p class="mono">com.google.android.gms</p>
+        <p style="margin-top:10px"><a class="btn" href="https://www.apkmirror.com/apk/google-inc/google-play-services/">APKMirror ↗</a></p></div>
+      <div class="hl"><h3>3. Google Play Маркет</h3><p class="mono">com.android.vending</p>
+        <p style="margin-top:10px"><a class="btn" href="https://www.apkmirror.com/apk/google-inc/google-play-store/">APKMirror ↗</a></p></div>
+    </div>
+    <h3 style="margin-top:20px">Установка через ADB</h3>
     <ol>
-      <li>Сделай резервную копию данных. Нужен разблокированный загрузчик.</li>
-      <li>Прошивка: загрузись в recovery → <i>Apply update → Apply from ADB</i> → <code>adb sideload lineage-24.0-*.zip</code>.</li>
-      <li>Ядро для Pixel 8 (AnyKernel3): прошей zip через recovery (<code>adb sideload</code>) или Kernel Flasher. Для Pad 5 ядро уже встроено в прошивку.</li>
-      <li>Google Play: установи Google Play Services, Google Services Framework и Play Store как обычные приложения. GmsCompat запустит их в песочнице без системных прав.</li>
-      <li>Для root поставь приложение KernelSU-Next, затем модули SUSFS и NoMount (ссылки в разделе <a href="#modules">«Модули для root»</a>).</li>
+      <li>На устройстве: <i>Настройки → О телефоне</i>, 7 раз нажми «Номер сборки». Затем <i>Для разработчиков → Отладка по USB</i>.</li>
+      <li>Подключи устройство к ПК и разреши отладку. Проверь, что оно видно: <code>adb devices</code>.</li>
+      <li>Файлы <code>.apkm</code> с APKMirror — это zip со split-APK. Распакуй каждый в свою папку.</li>
+      <li>Ставь <b>строго по порядку</b>:</li>
     </ol>
+<pre class="code"><code># 1. Google Services Framework (одиночный APK)
+adb install gsf.apk
+
+# 2. Сервисы Google Play (split-APK из .apkm)
+unzip -o gms.apkm -d gms
+adb install-multiple gms/*.apk
+
+# 3. Google Play Маркет
+unzip -o vending.apkm -d vending
+adb install-multiple vending/*.apk</code></pre>
+    <p class="meta">Если приложение пришло одиночным <code>.apk</code>, ставь его через <code>adb install</code>. После установки открой Play Маркет и войди в аккаунт.
+      Дальше Play сам будет обновлять сервисы. Подробнее о работе песочницы — в <a href="https://grapheneos.org/usage#sandboxed-google-play">документации GrapheneOS</a>.</p>
+  </section>
+
+  <section class="info" id="install">
+    <h2>Установка и обновление</h2>
+    <ol>
+      <li>Нужны <a href="https://developer.android.com/tools/releases/platform-tools">Android Platform Tools</a> (<code>adb</code> и <code>fastboot</code>) и разблокированный загрузчик. Сделай резервную копию: разблокировка и Format data стирают всё.</li>
+      <li>Пошаговая установка для каждого устройства — в его карточке: <a href="#install-shiba">Pixel 8</a>, <a href="#install-nabu">Pad 5</a>.</li>
+      <li>После первой загрузки поставь сервисы Google через ADB (раздел <a href="#gapps">«Сервисы Google»</a>).</li>
+      <li>Для root поставь менеджер KernelSU-Next и модули SUSFS и NoMount своего устройства. Версии разные, ссылки — в карточке устройства.</li>
+    </ol>
+    <p id="update-note"></p>
     <p class="note">Это неофициальные сборки. Всё, что ты прошиваешь, — на свой риск. Сверяй SHA-256 перед установкой.</p>
   </section>
 </main>
@@ -136,6 +175,8 @@
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+const md = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+
 function buildList(builds, kind) {
   if (!builds || !builds.length) return `<div class="empty">Сборок пока нет — скоро появятся.</div>`;
   return builds.map((b, i) => `
@@ -148,6 +189,10 @@ function buildList(builds, kind) {
         ${b.url ? `<a class="btn" href="${esc(b.url)}">Скачать</a>` : ""}
       </div>
       ${b.sha256 ? `<div class="sha mono">SHA-256: ${esc(b.sha256)}</div>` : ""}
+      ${(b.extra || []).map(x => `<div class="extra"><div><b>${esc(x.title)}</b>
+          <div class="meta">${esc(x.desc)}${x.size ? " · " + esc(x.size) : ""}</div>
+          ${x.sha256 ? `<div class="sha mono">SHA-256: ${esc(x.sha256)}</div>` : ""}</div>
+          <a class="btn btn2" href="${esc(x.url)}">Скачать</a></div>`).join("")}
       ${b.changelog && b.changelog.length ? `<details ${i === 0 ? "open" : ""}><summary>Изменения</summary>
         <ul>${b.changelog.map(c => `<li>${esc(c)}</li>`).join("")}</ul></details>` : ""}
     </div>`).join("");
@@ -161,18 +206,13 @@ function render(data) {
   }
   document.getElementById("highlights").innerHTML = (data.highlights || [])
     .map(h => `<div class="hl"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join("");
-  if (data.modules && data.modules.length) {
-    document.getElementById("modules").hidden = false;
-    document.getElementById("mod-grid").innerHTML = data.modules.map(m => `
-      <div class="hl"><h3>${esc(m.name)} <span class="meta mono">${esc(m.version)}</span></h3>
-        <p>${esc(m.desc)}</p><p style="margin-top:10px"><a class="btn" href="${esc(m.url)}">Скачать ↗</a></p></div>`).join("");
-  }
+  if (data.update_note) document.getElementById("update-note").textContent = data.update_note;
   if (data.features && data.features.length) {
     document.getElementById("features").hidden = false;
     document.getElementById("feat-grid").innerHTML = data.features.map(g =>
       `<div><h3>${esc(g.group)}</h3><ul>${g.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
     if (data.manifest) document.getElementById("manifest-link").innerHTML =
-      `Манифест: <a href="${esc(data.manifest)}">murikbmx/android (ветка gmscompat)</a>`;
+      `<a class="btn" href="changelog.html">Полный ченжлог по коммитам →</a> &nbsp; Манифест: <a href="${esc(data.manifest)}">murikbmx/android (ветка gmscompat)</a>`;
   }
   const tabs = document.getElementById("tabs");
   const root = document.getElementById("devices");
@@ -200,8 +240,17 @@ function render(data) {
           <div class="chips">${(d.kernel.features || []).map(f => `<span class="chip">${esc(f)}</span>`).join("")}</div>
           ${d.kernel.note ? `<p class="knote">${esc(d.kernel.note)}</p>` : ""}
           ${d.kernel.builds && d.kernel.builds.length ? buildList(d.kernel.builds) : (d.kernel.note ? "" : buildList([]))}
+          ${d.kernel.modules ? `<h3 style="margin-top:20px">Модули для root на ${esc(d.name)}</h3>
+            ${d.kernel.modules.map(m => `<div class="mod"><div><b>${esc(m.name)}</b> <span class="meta mono">${esc(m.version)}</span>
+              <div class="meta">${esc(m.desc)}</div></div>
+              <div class="mod-links">${m.url2 ? `<a href="${esc(m.url2)}">${esc(m.url2title)} ↗</a>` : ""}
+              <a class="btn btn2" href="${esc(m.url)}">Скачать ↗</a></div></div>`).join("")}` : ""}
         </div>
       </div>
+      ${d.install ? `<details class="install" id="install-${esc(d.id)}"><summary>Инструкция по установке на ${esc(d.name)}</summary>
+        <ol>${d.install.steps.map(x => `<li>${md(x)}</li>`).join("")}</ol>
+        ${d.install.wiki ? `<p class="meta">Требования к стоковой прошивке и подробности — в <a href="${esc(d.install.wiki)}">официальной вики LineageOS для ${esc(d.codename)}</a>.
+          Вместо официальных образов и zip бери файлы с этой страницы.</p>` : ""}</details>` : ""}
     </article>`).join("");
 
   const all = [{ id: "all", name: "Все устройства" }, ...data.devices];
@@ -213,6 +262,10 @@ function render(data) {
   };
   tabs.onclick = e => { if (e.target.dataset.id) select(e.target.dataset.id); };
   const hash = location.hash.slice(1);
+  if (hash.startsWith("install-")) { const el = document.getElementById(hash); if (el) { el.open = true; el.scrollIntoView(); } }
+  document.querySelectorAll('a[href^="#install-"]').forEach(a => a.onclick = () => {
+    const id = a.getAttribute("href").slice(1); select("all"); const el = document.getElementById(id); el.open = true;
+    el.scrollIntoView({ behavior: "smooth" }); return false; });
   select(data.devices.some(d => d.id === hash) ? hash : "all");
 }
 

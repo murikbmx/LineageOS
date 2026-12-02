@@ -105,6 +105,15 @@
               "Face unlock ParanoidSense",
               "Режим медленной зарядки (5 В, до 2 А)",
               "Батарейное кольцо вокруг камеры"
+            ],
+            "extra": [
+              {
+                "title": "Образы для fastboot",
+                "desc": "boot, dtbo, init_boot, vendor_boot (recovery), vendor_kernel_boot",
+                "size": "41 МиБ",
+                "url": "https://github.com/murikbmx/LineageOS/releases/download/20261203/shiba-fastboot-images-20261203.zip",
+                "sha256": "f18bbc704a40efb9ce61d429420ea5a4f1784099a36fbd66d01fe82b2d4ae00e"
+              }
             ]
           }
         ]
@@ -114,7 +123,7 @@
         "version": "6.1.162",
         "note": "База — ядро GKI из LineageOS 24.0 с оптимизациями Sultan. Прошивается поверх прошивки через AnyKernel3, подходит и для Pixel 8 Pro (husky).",
         "features": [
-          "KernelSU-Next v3.4.2",
+          "KernelSU-Next dev (v3.4.2+, 2026-12-02)",
           "SUSFS v2.4.0",
           "NoMount v2.3.1",
           "Оптимизации Sultan",
@@ -130,11 +139,35 @@
             "url": "https://github.com/murikbmx/LineageOS/releases/download/20261203/zum-6.1.162-Sultan-KSUN-SUSFS-NoMount_20261203.zip",
             "sha256": "f339c2fe5dddae2d1072c928f4e27646144ce1b3672f680f567f63b1c5d68030",
             "changelog": [
-              "KernelSU-Next обновлён до v3.4.2 (dev, поддержка SUSFS v2.4.0)",
+              "KernelSU-Next: dev-ветка от 2026-12-02 (новее v3.4.2), поддержка SUSFS v2.4.0",
               "SUSFS обновлён до v2.4.0",
               "NoMount обновлён до v2.3.1",
               "Идентификатор ядра: стоковый LOS 24.0 (android14-6.1-2026-03_r26)"
             ]
+          }
+        ],
+        "modules": [
+          {
+            "name": "KernelSU-Next",
+            "version": "dev c0f28980",
+            "desc": "Менеджер root из CI. В ядре zum dev-версия KernelSU-Next от 2026-12-02 (новее релиза v3.4.2, код версии 33756), поэтому нужен менеджер dev-сборки, а не релиз",
+            "url": "https://nightly.link/KernelSU-Next/KernelSU-Next/actions/runs/46905194629/manager.zip",
+            "url2": "https://nightly.link/KernelSU-Next/KernelSU-Next/workflows/build-manager-ci/dev/manager.zip",
+            "url2title": "Свежий dev"
+          },
+          {
+            "name": "SUSFS",
+            "version": "susfs4ksu R28 / CI",
+            "desc": "В ядре SUSFS v2.4.0 (GKI). Если R28 не определит версию, ставь CI-сборку модуля",
+            "url": "https://github.com/sidex15/susfs4ksu-module/releases/latest",
+            "url2": "https://nightly.link/sidex15/susfs4ksu-module/workflows/build/v1.5.2%2B?preview",
+            "url2title": "CI-сборка"
+          },
+          {
+            "name": "NoMount",
+            "version": "v2.3.1",
+            "desc": "Модуль NoMount, версия как в ядре",
+            "url": "https://github.com/maxsteeel/nomount/releases/tag/v2.3.1"
           }
         ]
       },
@@ -147,7 +180,21 @@
           "title": "Ядро zum",
           "url": "https://github.com/murikbmx/android_kernel_google_zum"
         }
-      ]
+      ],
+      "install": {
+        "wiki": "https://wiki.lineageos.org/devices/shiba/install/",
+        "steps": [
+          "На стоке обнови Pixel до последней версии Android 17. Прошивка опирается на свежий firmware.",
+          "Включи «Для разработчиков» → «Заводская разблокировка» (OEM unlocking) и «Отладка по USB».",
+          "Перезагрузись в загрузчик и разблокируй его. Все данные удалятся: `adb reboot bootloader`, потом `fastboot flashing unlock`.",
+          "Распакуй `shiba-fastboot-images-20261203.zip` и прошей образы: `fastboot flash boot boot.img`, `fastboot flash dtbo dtbo.img`, `fastboot flash init_boot init_boot.img`, `fastboot flash vendor_kernel_boot vendor_kernel_boot.img`, `fastboot flash vendor_boot vendor_boot.img`.",
+          "Загрузись в recovery: `fastboot reboot recovery`.",
+          "В recovery: Factory reset → Format data / factory reset.",
+          "Apply update → Apply from ADB, затем на ПК: `adb sideload lineage-24.0-20261203-shiba-signed.zip`.",
+          "Если нужен root, сразу прошей ядро так же: Apply from ADB → `adb sideload zum-6.1.162-Sultan-KSUN-SUSFS-NoMount_20261203.zip`. На вопрос о подписи ответь «Yes».",
+          "Reboot system now. Первая загрузка идёт несколько минут."
+        ]
+      }
     },
     {
       "id": "nabu",
@@ -172,6 +219,15 @@
               "Камера Aperture",
               "NoMount 2.3.1 и хук fstat для KernelSU",
               "Управление зарядкой Lineage Health"
+            ],
+            "extra": [
+              {
+                "title": "Образы для fastboot",
+                "desc": "boot, dtbo, vendor_boot (recovery)",
+                "size": "42 МиБ",
+                "url": "https://github.com/murikbmx/LineageOS/releases/download/20261203/nabu-fastboot-images-20261203.zip",
+                "sha256": "cdbe0590bc90620fe0af1e12651a869e755c788c8b85efce215bc3dde38e5f59"
+              }
             ]
           }
         ]
@@ -179,15 +235,51 @@
       "kernel": {
         "name": "Linux 4.14.357 KSUN-SUSFS-NoMount",
         "version": "4.14.357",
-        "note": "Ядро встроено в прошивку, отдельно ставить его не нужно.",
+        "note": "Это же ядро уже встроено в прошивку от 2026-12-03. Отдельный zip пригодится, чтобы вернуть ядро после другого ядра или обновить только его. Прошивается через AnyKernel3: заменяет ядро в boot, dtb в vendor_boot и dtbo.",
         "features": [
-          "KernelSU-Next",
-          "SUSFS v2.3.0",
+          "KernelSU-Next v3.3.0 (legacy)",
+          "SUSFS v2.3.0 (NON-GKI)",
           "NoMount v2.3.1",
           "Двойной тап для пробуждения (NT36523)"
         ],
         "source": "https://github.com/murikbmx/android_kernel_xiaomi_sm8150",
-        "builds": []
+        "builds": [
+          {
+            "version": "nabu-4.14.357-KSUN-SUSFS-NoMount",
+            "date": "2026-12-03",
+            "size": "27 МиБ",
+            "type": "AnyKernel3 · nabu",
+            "url": "https://github.com/murikbmx/LineageOS/releases/download/20261203/nabu-4.14.357-KSUN-SUSFS-NoMount_20261203.zip",
+            "sha256": "fd80f46159cb281411e78a1543b4acb45390dbb56f0e9f7ddca293d8632b31fa",
+            "changelog": [
+              "Сборка с коммита 74bb2f1a55f2 (4.14.357-perf)",
+              "Хук fstat для внедрения init.rc KernelSU",
+              "NoMount обновлён до v2.3.1",
+              "Тач NT36523: двойной тап для пробуждения",
+              "KernelSU-Next legacy v3.3.0, SUSFS v2.3.0"
+            ]
+          }
+        ],
+        "modules": [
+          {
+            "name": "KernelSU-Next",
+            "version": "v3.3.0",
+            "desc": "Менеджер root. В ядре legacy-ветка (не GKI) v3.3.0",
+            "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.3.0"
+          },
+          {
+            "name": "SUSFS",
+            "version": "susfs4ksu R28",
+            "desc": "В ядре SUSFS v2.3.0 (NON-GKI)",
+            "url": "https://github.com/sidex15/susfs4ksu-module/releases/tag/v1.5.2%2B_R28"
+          },
+          {
+            "name": "NoMount",
+            "version": "v2.3.1",
+            "desc": "Модуль NoMount, версия как в ядре",
+            "url": "https://github.com/maxsteeel/nomount/releases/tag/v2.3.1"
+          }
+        ]
       },
       "links": [
         {
@@ -202,27 +294,21 @@
           "title": "Ядро",
           "url": "https://github.com/murikbmx/android_kernel_xiaomi_sm8150"
         }
-      ]
+      ],
+      "install": {
+        "wiki": "https://wiki.lineageos.org/devices/nabu/install/",
+        "steps": [
+          "Разблокируй загрузчик через Mi Unlock (привязка аккаунта Xiaomi, ожидание по таймеру). Все данные удалятся.",
+          "Стоковая прошивка должна быть подходящей версии, как для официального LineageOS (см. вики ниже). Проприетарные файлы взяты из MIUI V13.1.3.0.SKXMIXM.",
+          "Выключи планшет и зажми «Громкость −» + «Питание», чтобы попасть в fastboot.",
+          "Распакуй `nabu-fastboot-images-20261203.zip` и прошей образы: `fastboot flash dtbo dtbo.img`, `fastboot flash vendor_boot vendor_boot.img`, `fastboot flash boot boot.img`.",
+          "Загрузись в recovery: `fastboot reboot recovery`.",
+          "В recovery: Factory reset → Format data / factory reset.",
+          "Apply update → Apply from ADB, затем на ПК: `adb sideload lineage-24.0-20261203-nabu-signed.zip`.",
+          "Reboot system now. Ядро с KernelSU-Next, SUSFS и NoMount уже внутри, отдельно ставить не нужно."
+        ]
+      }
     }
   ],
-  "modules": [
-    {
-      "name": "KernelSU-Next",
-      "version": "v3.4.2",
-      "desc": "Менеджер root: приложение для обоих ядер",
-      "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/latest"
-    },
-    {
-      "name": "SUSFS",
-      "version": "susfs4ksu-module",
-      "desc": "Модуль для скрытия root и управления SUSFS",
-      "url": "https://github.com/sidex15/susfs4ksu-module/releases/latest"
-    },
-    {
-      "name": "NoMount",
-      "version": "v2.3.1",
-      "desc": "Модуль NoMount: подключает модули без mount",
-      "url": "https://github.com/maxsteeel/nomount/releases/latest"
-    }
-  ]
+  "update_note": "Обновление: если стоит эта же сборка (те же ключи), скачай новый zip и поставь через recovery → Apply from ADB без сброса данных. Переход с официального LineageOS или другой прошивки требует Format data: ключи подписи другие."
 }

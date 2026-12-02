@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Полный ченжлог — LineageOS 24.0 от murikbmx и Claude</title>
+<style>
+  :root { --bg: #0d1117; --panel: #161b22; --panel2: #1c2230; --line: #2a3140; --text: #e6edf3;
+          --muted: #8b949e; --accent: #167c80; --accent2: #2ec4b6; --radius: 14px; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --panel: #fff; --panel2: #f0f3f6; --line: #d0d7de; --text: #1f2328; --muted: #59636e; --accent2: #0f766e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  a { color: var(--accent2); text-decoration: none; } a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 40px 0 24px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 6px 0 4px; font-size: clamp(24px, 4vw, 32px); letter-spacing: -.02em; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .mono { font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; font-size: .9em; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; align-items: center; }
+  .controls button { background: var(--panel); color: var(--text); border: 1px solid var(--line); padding: 7px 14px;
+                     border-radius: 999px; cursor: pointer; font: inherit; }
+  .controls button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .controls input { flex: 1; min-width: 200px; background: var(--panel); color: var(--text); border: 1px solid var(--line);
+                    border-radius: 999px; padding: 8px 16px; font: inherit; }
+  .stats { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 18px; }
+  .stat b { display: block; font-size: 22px; }
+  main.wrap { padding: 28px 20px 48px; display: grid; gap: 18px; }
+  .proj { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .proj summary { padding: 14px 20px; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .proj summary h2 { margin: 0; font-size: 16px; display: inline; }
+  .tag { font-size: 11.5px; padding: 2px 8px; border-radius: 6px; background: var(--panel2); border: 1px solid var(--line); margin-left: 6px; }
+  .c { display: grid; grid-template-columns: 92px 1fr auto; gap: 12px; padding: 7px 20px; border-top: 1px solid var(--line); align-items: baseline; }
+  .c .d { color: var(--muted); font-size: 13px; }
+  .c.revert .s { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+  .cl { font-size: 11px; padding: 1px 7px; border-radius: 6px; background: var(--accent); color: #fff; margin-left: 6px; white-space: nowrap; }
+  @media (max-width: 600px) { .c { grid-template-columns: 1fr; gap: 2px; } }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="./">← Сборки и ядра</a>
+    <h1>Полный ченжлог LineageOS 24.0</h1>
+    <div class="meta">Все коммиты <a href="https://github.com/murikbmx">murikbmx</a> в форках, из которых собирается прошивка (манифест
+      <a href="https://github.com/murikbmx/android/tree/gmscompat">murikbmx/android, ветка gmscompat</a>). Значок <span class="cl">+ Claude</span>
+      означает, что коммит написан вместе с Claude. Зачёркнуты отменённые изменения.</div>
+    <div class="stats" id="stats"></div>
+    <div class="controls">
+      <button data-dev="all" aria-pressed="true">Все устройства</button>
+      <button data-dev="shiba">Pixel 8</button>
+      <button data-dev="nabu">Pad 5</button>
+      <input id="q" type="search" placeholder="Поиск по коммитам…">
+    </div>
+  </div>
+</header>
+<main class="wrap" id="list"></main>
+<footer><div class="wrap">Сделано murikbmx и Claude. Генерируется скриптом <code>scripts/gen-changelog.py</code>.</div></footer>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DEV = { all: "оба устройства", shiba: "Pixel 8", nabu: "Pad 5" };
+let data, dev = "all";
+
+function draw() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const projs = data.projects
+    .filter(p => dev === "all" || p.device === "all" || p.device === dev)
+    .map(p => ({ ...p, commits: p.commits.filter(c => !q || (c.subject + " " + p.path).toLowerCase().includes(q)) }))
+    .filter(p => p.commits.length);
+  const all = projs.flatMap(p => p.commits);
+  document.getElementById("stats").innerHTML =
+    `<div class="stat"><b>${all.length}</b><span class="meta">коммитов</span></div>
+     <div class="stat"><b>${projs.length}</b><span class="meta">проектов</span></div>
+     <div class="stat"><b>${all.filter(c => c.claude).length}</b><span class="meta">вместе с Claude</span></div>`;
+  document.getElementById("list").innerHTML = projs.map(p => `
+    <details class="proj" open>
+      <summary><span><h2 class="mono">${esc(p.path)}</h2><span class="tag">${esc(DEV[p.device])}</span></span>
+        <span class="meta">${p.commits.length} · <a href="${esc(p.url)}">${esc(p.repo)} ↗</a></span></summary>
+      ${p.commits.map(c => `
+        <div class="c ${/^Revert\b/.test(c.subject) ? "revert" : ""}">
+          <span class="d">${esc(c.date)}</span>
+          <span class="s">${esc(c.subject)}${c.claude ? '<span class="cl">+ Claude</span>' : ""}</span>
+          <a class="mono" href="${esc(p.url)}/commit/${esc(c.sha)}">${esc(c.sha.slice(0, 8))}</a>
+        </div>`).join("")}
+    </details>`).join("") || `<p class="meta">Ничего не найдено.</p>`;
+}
+
+document.querySelectorAll("[data-dev]").forEach(b => b.onclick = () => {
+  dev = b.dataset.dev;
+  document.querySelectorAll("[data-dev]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  draw();
+});
+document.getElementById("q").oninput = draw;
+fetch("changelog.json", { cache: "no-cache" }).then(r => r.json()).then(d => { data = d; draw(); })
+  .catch(() => document.getElementById("list").innerHTML = '<p class="meta">Не удалось загрузить changelog.json.</p>');
+</script>
+</body>
+</html>

@@ -1,0 +1,1584 @@
+{
+ "tree": "LineageOS 24.0 (gmscompat)",
+ "author": "murikbmx",
+ "projects": [
+  {
+   "path": "device/xiaomi/nabu",
+   "repo": "murikbmx/android_device_xiaomi_nabu",
+   "device": "nabu",
+   "url": "https://github.com/murikbmx/android_device_xiaomi_nabu",
+   "commits": [
+    {
+     "sha": "779f16c6226e",
+     "date": "2026-12-02",
+     "subject": "nabu: Ship Aperture camera app",
+     "claude": true
+    },
+    {
+     "sha": "22c1ef6d2253",
+     "date": "2026-12-02",
+     "subject": "nabu: Enable software face unlock",
+     "claude": true
+    },
+    {
+     "sha": "b0ae5b6fbc12",
+     "date": "2026-12-02",
+     "subject": "nabu: Disable the prevent ringing gesture",
+     "claude": true
+    },
+    {
+     "sha": "37a4e0248883",
+     "date": "2026-11-18",
+     "subject": "nabu: Enable Lineage Health charging control",
+     "claude": true
+    },
+    {
+     "sha": "c80f4557e6e8",
+     "date": "2026-11-16",
+     "subject": "nabu: hwcontrol: install vintf fragment to vendor",
+     "claude": true
+    }
+   ]
+  },
+  {
+   "path": "frameworks/base",
+   "repo": "murikbmx/android_frameworks_base",
+   "device": "all",
+   "url": "https://github.com/murikbmx/android_frameworks_base",
+   "commits": [
+    {
+     "sha": "629a41bba63e",
+     "date": "2026-12-02",
+     "subject": "pm: Report original signing identity for our patched YouTube",
+     "claude": true
+    },
+    {
+     "sha": "42940e1129c9",
+     "date": "2026-12-02",
+     "subject": "pm: Add Russian translation for signature patches",
+     "claude": true
+    },
+    {
+     "sha": "8e667420a3ad",
+     "date": "2026-12-02",
+     "subject": "pm: Add user-toggleable signature patches with auto-disable timer",
+     "claude": true
+    },
+    {
+     "sha": "3016c4a78136",
+     "date": "2026-12-02",
+     "subject": "BiometricService: Use the regular face settings for Sense",
+     "claude": true
+    },
+    {
+     "sha": "5efd35a44544",
+     "date": "2026-12-02",
+     "subject": "SystemUI: Add Russian translation for face recognizing text",
+     "claude": true
+    },
+    {
+     "sha": "deeb82125776",
+     "date": "2026-12-02",
+     "subject": "SystemUI/services: Keep face unlock changes limited to Sense devices",
+     "claude": true
+    },
+    {
+     "sha": "1497a7af5d2b",
+     "date": "2026-12-02",
+     "subject": "pm: Disable the package parser cache",
+     "claude": true
+    },
+    {
+     "sha": "9d3078639d42",
+     "date": "2026-12-02",
+     "subject": "SystemUI: Sidebar: Use a narrow, non-focusable panel window",
+     "claude": true
+    },
+    {
+     "sha": "6e8486f5640d",
+     "date": "2026-12-02",
+     "subject": "SystemUI: Remove the glass lockscreen clock",
+     "claude": true
+    },
+    {
+     "sha": "fe470cfe645d",
+     "date": "2026-12-02",
+     "subject": "Revert \"core: Spoof Pixel XL for Google Photos unlimited storage\"",
+     "claude": true
+    },
+    {
+     "sha": "34d1e9cb54d4",
+     "date": "2026-12-01",
+     "subject": "UiModeManagerService: Apply expanded dark theme to private space",
+     "claude": true
+    },
+    {
+     "sha": "e954fa899688",
+     "date": "2026-12-01",
+     "subject": "UiModeManagerService: Apply expanded dark theme to private space",
+     "claude": true
+    },
+    {
+     "sha": "ebc0439374b9",
+     "date": "2026-11-19",
+     "subject": "fonts: Fall back to Roboto for glyphs Google Sans lacks",
+     "claude": true
+    },
+    {
+     "sha": "3b7b7011fb09",
+     "date": "2026-11-19",
+     "subject": "Remember the flashlight strength level",
+     "claude": true
+    },
+    {
+     "sha": "2ed96a88a885",
+     "date": "2026-11-19",
+     "subject": "SystemUI: Adjust flashlight strength by dragging the large QS tile",
+     "claude": true
+    },
+    {
+     "sha": "11d028f9247d",
+     "date": "2026-11-19",
+     "subject": "PhoneWindowManager: Adjust torch strength with volume keys when screen is off",
+     "claude": true
+    },
+    {
+     "sha": "d05c13eb9853",
+     "date": "2026-11-16",
+     "subject": "fonts: Use Google Sans as the default sans-serif font",
+     "claude": true
+    },
+    {
+     "sha": "d8186e8f6e69",
+     "date": "2026-11-16",
+     "subject": "SystemUI: Don't clip the glass clock in the picker preview",
+     "claude": true
+    },
+    {
+     "sha": "cd207fa8bb0e",
+     "date": "2026-11-16",
+     "subject": "SystemUI: Fill the gap next to the music player in the tile editor",
+     "claude": true
+    },
+    {
+     "sha": "f79746af5ca2",
+     "date": "2026-11-16",
+     "subject": "SystemUI: Show the album art as the lockscreen wallpaper",
+     "claude": true
+    },
+    {
+     "sha": "1646b4785506",
+     "date": "2026-11-16",
+     "subject": "SystemUI: Add a lockscreen music visualizer",
+     "claude": true
+    },
+    {
+     "sha": "139bfbee2203",
+     "date": "2026-11-15",
+     "subject": "wm: Allow a refresh rate per app",
+     "claude": true
+    },
+    {
+     "sha": "e7aea3474a16",
+     "date": "2026-11-15",
+     "subject": "SystemUI: Add a glass lockscreen clock",
+     "claude": true
+    },
+    {
+     "sha": "782df7c1dee3",
+     "date": "2026-11-15",
+     "subject": "SystemUI: Put the lockscreen charging details on their own lines",
+     "claude": true
+    },
+    {
+     "sha": "de140c97aa19",
+     "date": "2026-11-15",
+     "subject": "SystemUI: Let the battery ring replace the status bar battery",
+     "claude": true
+    },
+    {
+     "sha": "c770bd25cbed",
+     "date": "2026-11-15",
+     "subject": "display: Add an old CRT TV screen off effect",
+     "claude": true
+    },
+    {
+     "sha": "28cc29e0ca53",
+     "date": "2026-11-15",
+     "subject": "SystemUI: Add a battery ring around the front camera",
+     "claude": true
+    },
+    {
+     "sha": "7f75f15ee025",
+     "date": "2026-11-15",
+     "subject": "SystemUI: Sidebar: open apps fullscreen on phones, limit mini windows",
+     "claude": true
+    },
+    {
+     "sha": "0c7ab924204d",
+     "date": "2026-11-15",
+     "subject": "WM Shell: Allow minimizing a desktop task through the DesktopMode API",
+     "claude": true
+    },
+    {
+     "sha": "d4ed6ae24eab",
+     "date": "2026-11-15",
+     "subject": "SystemUI: Improve editing the music player tile",
+     "claude": true
+    },
+    {
+     "sha": "41dd17ded00b",
+     "date": "2026-11-14",
+     "subject": "SystemUI: Add an edge sidebar with mini windows",
+     "claude": true
+    },
+    {
+     "sha": "f7d798cb26bc",
+     "date": "2026-11-14",
+     "subject": "SystemUI: Add a music player tile to quick settings",
+     "claude": true
+    },
+    {
+     "sha": "6c5333a208df",
+     "date": "2026-11-12",
+     "subject": "core: Spoof Pixel XL for Google Photos unlimited storage",
+     "claude": true
+    },
+    {
+     "sha": "4fc4a2c3d7c1",
+     "date": "2026-11-12",
+     "subject": "SystemUI: Make the network type over the signal icon bigger and bolder",
+     "claude": true
+    },
+    {
+     "sha": "454637240e83",
+     "date": "2026-11-11",
+     "subject": "SystemUI: Bring back network type over signal icon, LTE/4G icon and VoLTE badge",
+     "claude": true
+    },
+    {
+     "sha": "5fa667f89000",
+     "date": "2026-11-10",
+     "subject": "power: Play a sound when the battery is charged",
+     "claude": true
+    },
+    {
+     "sha": "8f38d7ea973b",
+     "date": "2026-11-01",
+     "subject": "add android.ext.LogViewerApp helper",
+     "claude": true
+    },
+    {
+     "sha": "c4dba7dfe5e3",
+     "date": "2026-11-01",
+     "subject": "api: add lint baseline entries for Android Auto permissions",
+     "claude": true
+    },
+    {
+     "sha": "a2cb0aaefd3e",
+     "date": "2026-11-01",
+     "subject": "api: add lint baseline entries for gmscompat API (UnflaggedApi)",
+     "claude": true
+    },
+    {
+     "sha": "468d9a3d70e4",
+     "date": "2026-11-01",
+     "subject": "fixup! define package name of first-party app source: add Context import",
+     "claude": true
+    },
+    {
+     "sha": "45a32ba2f67a",
+     "date": "2026-11-01",
+     "subject": "ApplicationErrorReport: add hidden applicationInfo field",
+     "claude": true
+    },
+    {
+     "sha": "3a34014013ed",
+     "date": "2026-11-01",
+     "subject": "Restore ComputerEngine.isDebuggable() used by WebViewUpdateServiceImpl2",
+     "claude": true
+    },
+    {
+     "sha": "e7de748416e6",
+     "date": "2026-11-01",
+     "subject": "Revert \"Exempt location packages from location indicators\"",
+     "claude": false
+    },
+    {
+     "sha": "538996161017",
+     "date": "2026-11-01",
+     "subject": "Revert \"Allow signature spoofing for microG Companion/Services\"",
+     "claude": false
+    },
+    {
+     "sha": "58a7fecb6ed2",
+     "date": "2026-11-01",
+     "subject": "Revert \"ServiceWatcher: Allow microG location provider to be installed in /data\"",
+     "claude": false
+    },
+    {
+     "sha": "5edea3100bb2",
+     "date": "2026-11-01",
+     "subject": "Revert \"microg: Enable signature spoofing in user variant\"",
+     "claude": false
+    },
+    {
+     "sha": "755b95595011",
+     "date": "2026-11-01",
+     "subject": "api: add Storage/Contact Scopes APIs to system lint baseline",
+     "claude": true
+    },
+    {
+     "sha": "9e2e6edac5b8",
+     "date": "2026-11-01",
+     "subject": "api: add GrapheneOS infrastructure APIs to system lint baseline",
+     "claude": true
+    },
+    {
+     "sha": "1687dd93027c",
+     "date": "2026-11-01",
+     "subject": "PackageManagerNative: stub onDeniedSpecialRuntimePermissionOp",
+     "claude": true
+    },
+    {
+     "sha": "9cb92259da78",
+     "date": "2026-11-01",
+     "subject": "gosps: temporarily inline GmsCompatApp.PKG_NAME until gmscompat is ported",
+     "claude": true
+    },
+    {
+     "sha": "627ff40e4199",
+     "date": "2026-11-01",
+     "subject": "services: don't require GrapheneOS AppCompatConfig package",
+     "claude": true
+    },
+    {
+     "sha": "4e3968a1f844",
+     "date": "2026-11-01",
+     "subject": "base: Add panic fingerprint",
+     "claude": true
+    },
+    {
+     "sha": "b83ea0ab2cb6",
+     "date": "2026-10-31",
+     "subject": "App Lock: Don't drop a launch intercepted again after unlocking",
+     "claude": true
+    },
+    {
+     "sha": "ba4099be76bc",
+     "date": "2026-10-29",
+     "subject": "IMMS: Apply hidden IME nav bar space setting to profiles",
+     "claude": true
+    },
+    {
+     "sha": "b982d44753d1",
+     "date": "2026-10-29",
+     "subject": "SystemUI: Allowlist BIND_WALLPAPER",
+     "claude": true
+    },
+    {
+     "sha": "ce6c67b39c1c",
+     "date": "2026-10-29",
+     "subject": "SystemUI: Style the biometric prompt logo like the launcher shows it",
+     "claude": true
+    },
+    {
+     "sha": "c189f6eab4e5",
+     "date": "2026-10-26",
+     "subject": "Revert \"base: Initial SenseProvider for FaceSense service\"",
+     "claude": false
+    },
+    {
+     "sha": "5d0d9fc37527",
+     "date": "2026-10-26",
+     "subject": "Revert \"FaceService: Conditionally add ParanoidSense\"",
+     "claude": false
+    },
+    {
+     "sha": "af1091cf35ed",
+     "date": "2026-10-26",
+     "subject": "Revert \"FaceSense: Vibrate on successful authentication\"",
+     "claude": false
+    },
+    {
+     "sha": "2b0237f0fe13",
+     "date": "2026-10-26",
+     "subject": "Revert \"services: Force load FaceSense providers\"",
+     "claude": false
+    },
+    {
+     "sha": "38dde8348f82",
+     "date": "2026-10-26",
+     "subject": "Revert \"SystemUI: Disable FaceUnlock Lockouts\"",
+     "claude": false
+    },
+    {
+     "sha": "889f8c4cb75b",
+     "date": "2026-10-26",
+     "subject": "Revert \"SystemUI: biometrics: Follow user setting to confirm face unlock\"",
+     "claude": false
+    },
+    {
+     "sha": "d0811d913871",
+     "date": "2026-10-26",
+     "subject": "Revert \"KeyguardBouncer: Don't delay showing if face auth running\"",
+     "claude": false
+    },
+    {
+     "sha": "1da3d45f9ca9",
+     "date": "2026-10-26",
+     "subject": "Revert \"SystemUI: Implement face unlock recognition text\"",
+     "claude": false
+    },
+    {
+     "sha": "151ca00c25af",
+     "date": "2026-10-26",
+     "subject": "Revert \"FaceSense: Support private space enrollment [1/2]\"",
+     "claude": false
+    },
+    {
+     "sha": "79f363495226",
+     "date": "2026-10-26",
+     "subject": "Revert \"SystemUI: Limit FaceSense tweaks to devices using FaceSense\"",
+     "claude": false
+    },
+    {
+     "sha": "502485c275ad",
+     "date": "2026-10-26",
+     "subject": "SystemUI: Limit FaceSense tweaks to devices using FaceSense",
+     "claude": true
+    },
+    {
+     "sha": "769495577e81",
+     "date": "2026-10-25",
+     "subject": "App Lock: Generate a monochrome icon for apps that don't provide one",
+     "claude": true
+    },
+    {
+     "sha": "b8ecf709bbeb",
+     "date": "2026-10-25",
+     "subject": "App Lock: Don't ask to authenticate again right after unlocking",
+     "claude": true
+    },
+    {
+     "sha": "02c1cd109096",
+     "date": "2026-10-25",
+     "subject": "App Lock: Style the app icon like the launcher shows it",
+     "claude": true
+    },
+    {
+     "sha": "55f20e435be0",
+     "date": "2026-10-22",
+     "subject": "Remove leftover clipboard auto clear setting key",
+     "claude": true
+    },
+    {
+     "sha": "84f1939add74",
+     "date": "2026-10-22",
+     "subject": "Revert \"base: Let users pick the clipboard auto clear timeout\"",
+     "claude": false
+    },
+    {
+     "sha": "36a09c051330",
+     "date": "2026-10-22",
+     "subject": "Remove leftover status bar network type and LTE icon setting keys",
+     "claude": true
+    },
+    {
+     "sha": "a49891b30c9b",
+     "date": "2026-10-21",
+     "subject": "Revert \"SystemUI: Draw the mobile network type over the signal icon\"",
+     "claude": false
+    },
+    {
+     "sha": "893415e23039",
+     "date": "2026-10-21",
+     "subject": "Revert \"SystemUI: Make the network type over signal icon optional\"",
+     "claude": false
+    },
+    {
+     "sha": "3d5cabcea618",
+     "date": "2026-10-21",
+     "subject": "Revert \"SystemUI: Lift the network type over the signal icon\"",
+     "claude": false
+    },
+    {
+     "sha": "48cdd31c1df2",
+     "date": "2026-10-21",
+     "subject": "Revert \"SettingsLib: Allow choosing between LTE and 4G icons\"",
+     "claude": false
+    },
+    {
+     "sha": "8e5a5b9b3ad3",
+     "date": "2026-10-21",
+     "subject": "Revert \"SystemUI: Show VoLTE and VoWiFi next to the carrier in the shade header\"",
+     "claude": false
+    },
+    {
+     "sha": "f9fb0d6aae27",
+     "date": "2026-10-21",
+     "subject": "SystemUI: Show VoLTE and VoWiFi next to the carrier in the shade header",
+     "claude": true
+    },
+    {
+     "sha": "64412f22e65f",
+     "date": "2026-10-21",
+     "subject": "base: Don't skip the App Lock overlay when resuming from Recents",
+     "claude": true
+    },
+    {
+     "sha": "71768e846b84",
+     "date": "2026-10-21",
+     "subject": "base: Make the App Lock grace period configurable",
+     "claude": true
+    },
+    {
+     "sha": "3dfd5468d301",
+     "date": "2026-10-21",
+     "subject": "base: Let users pick the clipboard auto clear timeout",
+     "claude": true
+    },
+    {
+     "sha": "6d9b9281f3b9",
+     "date": "2026-10-21",
+     "subject": "SystemUI: Toggle mobile data from QS without confirmation",
+     "claude": true
+    },
+    {
+     "sha": "fcd58ea93c10",
+     "date": "2026-10-21",
+     "subject": "SettingsLib: Allow choosing between LTE and 4G icons",
+     "claude": true
+    },
+    {
+     "sha": "baae30d40241",
+     "date": "2026-10-21",
+     "subject": "SystemUI: Show charging details on the lock screen",
+     "claude": true
+    },
+    {
+     "sha": "f946352b6593",
+     "date": "2026-10-21",
+     "subject": "SystemUI: Allow disabling quick settings on a secure lock screen",
+     "claude": true
+    },
+    {
+     "sha": "ae08972785c2",
+     "date": "2026-10-21",
+     "subject": "SystemUI: Ask to unlock before showing the power menu on the lock screen",
+     "claude": true
+    },
+    {
+     "sha": "6226a86beff6",
+     "date": "2026-10-21",
+     "subject": "base: Add settings for lock screen, clipboard, LTE icon and App Lock",
+     "claude": true
+    },
+    {
+     "sha": "64ec66cae997",
+     "date": "2026-10-20",
+     "subject": "SystemUI: Lift the network type over the signal icon",
+     "claude": true
+    },
+    {
+     "sha": "b81bd20bc71e",
+     "date": "2026-10-20",
+     "subject": "SystemUI: Make the network type over signal icon optional",
+     "claude": false
+    },
+    {
+     "sha": "4c91060d8acd",
+     "date": "2026-10-20",
+     "subject": "Add a setting to hide the space under the keyboard",
+     "claude": false
+    },
+    {
+     "sha": "4aac51aa6fb8",
+     "date": "2026-10-20",
+     "subject": "SystemUI: Don't show the plus attribution for battery saver",
+     "claude": false
+    },
+    {
+     "sha": "c6512d866a58",
+     "date": "2026-10-20",
+     "subject": "SystemUI: Draw the mobile network type over the signal icon",
+     "claude": false
+    },
+    {
+     "sha": "2715703f2433",
+     "date": "2026-10-20",
+     "subject": "SystemUI: Tint lockscreen shortcut and UDFPS icons against the wallpaper",
+     "claude": false
+    },
+    {
+     "sha": "287245d2be69",
+     "date": "2026-10-17",
+     "subject": "Revert \"Allow disabling USB notifications\"",
+     "claude": false
+    },
+    {
+     "sha": "d546a9b3c8fe",
+     "date": "2026-10-16",
+     "subject": "Allow disabling USB notifications",
+     "claude": false
+    },
+    {
+     "sha": "44156423ed0d",
+     "date": "2026-10-15",
+     "subject": "SystemUI: Make lockscreen shortcut and UDFPS backgrounds transparent This change removes the semi-transparent circular backgrounds from the lockscreen shortcuts (camera/flashlight) and the UDFPS area to provide a cleaner visual appearance.",
+     "claude": false
+    },
+    {
+     "sha": "bb74a8846333",
+     "date": "2026-10-15",
+     "subject": "microg: Enable signature spoofing in user variant",
+     "claude": false
+    },
+    {
+     "sha": "f075f085e67d",
+     "date": "2023-07-17",
+     "subject": "Disable a green dot on the statusbar",
+     "claude": false
+    },
+    {
+     "sha": "61354b3cc6dd",
+     "date": "2024-12-22",
+     "subject": "base: Add support for window ignore secure [1/2] Feature: yt/KSCOPE-23",
+     "claude": false
+    },
+    {
+     "sha": "099bfc686c44",
+     "date": "2024-06-26",
+     "subject": "Disable privacy chip animation",
+     "claude": false
+    }
+   ]
+  },
+  {
+   "path": "kernel/xiaomi/nabu",
+   "repo": "murikbmx/android_kernel_xiaomi_sm8150",
+   "device": "nabu",
+   "url": "https://github.com/murikbmx/android_kernel_xiaomi_sm8150",
+   "commits": [
+    {
+     "sha": "74bb2f1a55f2",
+     "date": "2026-12-02",
+     "subject": "fs: Hook fstat for KernelSU init.rc injection",
+     "claude": true
+    },
+    {
+     "sha": "036bfbde8ea0",
+     "date": "2026-12-01",
+     "subject": "fs: Update NoMount to v2.3.1",
+     "claude": true
+    },
+    {
+     "sha": "18ffbce80170",
+     "date": "2026-11-18",
+     "subject": "input: touchscreen: nt36523: Arm the panel gesture when double tap is set",
+     "claude": true
+    },
+    {
+     "sha": "1f430459412f",
+     "date": "2026-10-26",
+     "subject": "fs: Import NoMount v2.2.0",
+     "claude": true
+    },
+    {
+     "sha": "b5b5f30c1cbf",
+     "date": "2026-10-26",
+     "subject": "fs: Import susfs v2.3.0 from 16.0",
+     "claude": true
+    }
+   ]
+  },
+  {
+   "path": "packages/apps/Launcher3",
+   "repo": "murikbmx/android_packages_apps_Launcher3",
+   "device": "all",
+   "url": "https://github.com/murikbmx/android_packages_apps_Launcher3",
+   "commits": [
+    {
+     "sha": "7d636a2ff079",
+     "date": "2026-12-02",
+     "subject": "Launcher3: Show Clear all and RAM below recents on large screens",
+     "claude": true
+    },
+    {
+     "sha": "3f6848813f0b",
+     "date": "2026-11-18",
+     "subject": "Launcher3: Scale the current app card in the carousel style",
+     "claude": true
+    },
+    {
+     "sha": "a0c507b5d730",
+     "date": "2026-11-18",
+     "subject": "Launcher3: Add a carousel recents style",
+     "claude": true
+    },
+    {
+     "sha": "0c30cfc7f1c7",
+     "date": "2026-11-18",
+     "subject": "Launcher3: Keep the current app on top of the iOS recents stack",
+     "claude": true
+    },
+    {
+     "sha": "fbf40ffdf8be",
+     "date": "2026-11-15",
+     "subject": "Launcher3: Add a wave to clear all in recents",
+     "claude": true
+    },
+    {
+     "sha": "c972bc382d78",
+     "date": "2026-11-14",
+     "subject": "Launcher3: Add RAM info in recents and an edge sidebar toggle",
+     "claude": true
+    },
+    {
+     "sha": "e8656b9a2a2f",
+     "date": "2026-11-14",
+     "subject": "Launcher3: Fix locked-task chip and live tile pull in recents",
+     "claude": true
+    },
+    {
+     "sha": "ca9c9a134e4e",
+     "date": "2026-11-14",
+     "subject": "Launcher3: Add spring animations to the default recents style",
+     "claude": true
+    },
+    {
+     "sha": "b8f94c2c166d",
+     "date": "2026-11-14",
+     "subject": "Launcher3: Add spring app open and close animations",
+     "claude": true
+    },
+    {
+     "sha": "98ae503ac27f",
+     "date": "2026-11-14",
+     "subject": "Launcher3: Add spring icon press animation",
+     "claude": true
+    },
+    {
+     "sha": "9fe4135adc09",
+     "date": "2026-11-13",
+     "subject": "Launcher3: Polish iOS-style recents stack and add locked tasks",
+     "claude": true
+    },
+    {
+     "sha": "c9a32b6ee59c",
+     "date": "2026-11-11",
+     "subject": "Launcher3: Add recents styles, blur App Lock tasks and theme cards",
+     "claude": true
+    },
+    {
+     "sha": "a970d63e2877",
+     "date": "2026-11-10",
+     "subject": "Launcher3: Enable the expandable long-press menu",
+     "claude": true
+    },
+    {
+     "sha": "de38f309c0ef",
+     "date": "2026-11-09",
+     "subject": "Launcher3: Allow removing the last app of an app drawer folder",
+     "claude": true
+    },
+    {
+     "sha": "fc727eca464e",
+     "date": "2026-11-09",
+     "subject": "Launcher3: Add option for two-line labels in the app drawer",
+     "claude": true
+    },
+    {
+     "sha": "7c83608b28f6",
+     "date": "2026-10-31",
+     "subject": "Launcher3: Scale down the app drawer behind an open drawer folder",
+     "claude": true
+    },
+    {
+     "sha": "4b3e3393b218",
+     "date": "2026-10-29",
+     "subject": "Launcher3: Add folders to the app drawer",
+     "claude": true
+    },
+    {
+     "sha": "93a1be2b4ed2",
+     "date": "2026-10-25",
+     "subject": "Launcher3: Add uninstall shortcut to recent tasks",
+     "claude": true
+    },
+    {
+     "sha": "5e8edb8f5968",
+     "date": "2026-10-25",
+     "subject": "Revert \"Launcher3: Add option for custom grid\"",
+     "claude": false
+    },
+    {
+     "sha": "deabed5991eb",
+     "date": "2026-10-25",
+     "subject": "Launcher3: Add hide and uninstall shortcuts to app drawer apps",
+     "claude": true
+    },
+    {
+     "sha": "5c4864f59afc",
+     "date": "2026-10-25",
+     "subject": "Launcher3: Make the long-press shortcut icons row more compact",
+     "claude": true
+    },
+    {
+     "sha": "8ffb933af5fe",
+     "date": "2026-10-25",
+     "subject": "Launcher3: Allow renaming apps",
+     "claude": true
+    },
+    {
+     "sha": "b4cebd6ba0e3",
+     "date": "2026-10-25",
+     "subject": "Launcher3: Match the width of all long-press popup containers",
+     "claude": true
+    },
+    {
+     "sha": "48febd1770f4",
+     "date": "2026-10-24",
+     "subject": "Launcher3: Keep the native clear all button on tablets",
+     "claude": true
+    },
+    {
+     "sha": "56527b1608d5",
+     "date": "2026-10-24",
+     "subject": "Launcher3: Move layout lock toggle to the home screen long-press menu",
+     "claude": true
+    },
+    {
+     "sha": "00816e65b5c4",
+     "date": "2026-10-24",
+     "subject": "Launcher3: Apply the selected icon shape to non-themed icons",
+     "claude": true
+    },
+    {
+     "sha": "2508ec4e675e",
+     "date": "2026-10-24",
+     "subject": "Launcher3: Theme Recents task icons when themed icons are enabled",
+     "claude": true
+    },
+    {
+     "sha": "a9c87b78e4ac",
+     "date": "2026-10-24",
+     "subject": "Revert \"Launcher3: Theme Recents task icons with themed app drawer icons\"",
+     "claude": false
+    },
+    {
+     "sha": "2718fea99d40",
+     "date": "2026-10-24",
+     "subject": "Launcher3: Improve app drawer search",
+     "claude": true
+    },
+    {
+     "sha": "b5e277a683c3",
+     "date": "2026-10-24",
+     "subject": "Launcher3: Theme Recents task icons with themed app drawer icons",
+     "claude": true
+    },
+    {
+     "sha": "8be8881e5df5",
+     "date": "2026-10-24",
+     "subject": "Revert \"Launcher3: Theme app drawer and Recents for \"Full minimalism\"\"",
+     "claude": true
+    },
+    {
+     "sha": "53876194c1c8",
+     "date": "2026-10-23",
+     "subject": "Launcher3: Theme app drawer and Recents for \"Full minimalism\"",
+     "claude": true
+    },
+    {
+     "sha": "f4e5e84bcce3",
+     "date": "2026-10-21",
+     "subject": "Launcher3: Style the clear all button like the other overview actions",
+     "claude": true
+    },
+    {
+     "sha": "fd67b7cb0ff7",
+     "date": "2026-10-21",
+     "subject": "Launcher3: Use App Lock for protected apps",
+     "claude": true
+    }
+   ]
+  },
+  {
+   "path": "packages/apps/Settings",
+   "repo": "murikbmx/android_packages_apps_Settings",
+   "device": "all",
+   "url": "https://github.com/murikbmx/android_packages_apps_Settings",
+   "commits": [
+    {
+     "sha": "f598672a260d",
+     "date": "2026-12-02",
+     "subject": "development: Add Russian translation for signature patches",
+     "claude": true
+    },
+    {
+     "sha": "0e57e78142a2",
+     "date": "2026-12-02",
+     "subject": "development: Add Signature patches toggle and auto-disable timer",
+     "claude": true
+    },
+    {
+     "sha": "b5220841b167",
+     "date": "2026-12-02",
+     "subject": "Settings: Hide legacy face unlock toggles with onboarding education",
+     "claude": true
+    },
+    {
+     "sha": "b5e9ab452a22",
+     "date": "2026-12-02",
+     "subject": "Settings: Hide phone and vibration settings on devices without them",
+     "claude": true
+    },
+    {
+     "sha": "07ffafe1701b",
+     "date": "2026-11-16",
+     "subject": "Settings: Back up the newer custom settings too",
+     "claude": true
+    },
+    {
+     "sha": "d0ddbd6ec284",
+     "date": "2026-11-16",
+     "subject": "Settings: Add lockscreen visualizer and album art switches",
+     "claude": true
+    },
+    {
+     "sha": "900214489f62",
+     "date": "2026-11-15",
+     "subject": "Settings: Add refresh rate per app",
+     "claude": true
+    },
+    {
+     "sha": "d4874cb7b360",
+     "date": "2026-11-15",
+     "subject": "Settings: Add the old TV screen off effect switch",
+     "claude": true
+    },
+    {
+     "sha": "7835d46215d5",
+     "date": "2026-11-15",
+     "subject": "Settings: Expose radio info (*#*#4636#*#*) in About phone",
+     "claude": true
+    },
+    {
+     "sha": "1e9331a6031b",
+     "date": "2026-11-15",
+     "subject": "Settings: Add AdGuard and Mullvad Adblock private DNS presets",
+     "claude": true
+    },
+    {
+     "sha": "670890eadfff",
+     "date": "2026-11-14",
+     "subject": "Settings: Enable app cloning for any launchable app",
+     "claude": true
+    },
+    {
+     "sha": "89f2d2a53cd4",
+     "date": "2026-11-11",
+     "subject": "Settings: Bring back network type, LTE icon and VoLTE shade options",
+     "claude": true
+    },
+    {
+     "sha": "ff88aa7b7516",
+     "date": "2026-11-10",
+     "subject": "Settings: Use Material dialogs for panic fingerprint",
+     "claude": true
+    },
+    {
+     "sha": "bef6540e16e3",
+     "date": "2026-11-10",
+     "subject": "Revert \"Settings: Import illustrations from motorola\" and follow-ups",
+     "claude": true
+    },
+    {
+     "sha": "fc426d344235",
+     "date": "2025-06-04",
+     "subject": "Settings: Import illustrations from motorola",
+     "claude": false
+    },
+    {
+     "sha": "262ca04f197a",
+     "date": "2026-11-01",
+     "subject": "Settings: Add panic fingerprint setting",
+     "claude": true
+    },
+    {
+     "sha": "99ec8d1c7d8f",
+     "date": "2026-10-29",
+     "subject": "Settings: Hide the back gesture indicator when the slider is released",
+     "claude": true
+    },
+    {
+     "sha": "6bba65d19394",
+     "date": "2026-10-26",
+     "subject": "Revert \"Settings: Add Face Unlock with ParanoidSense\"",
+     "claude": false
+    },
+    {
+     "sha": "389de3df8b4b",
+     "date": "2026-10-25",
+     "subject": "Settings: Add system settings backup to a file",
+     "claude": true
+    },
+    {
+     "sha": "8f339eb578b3",
+     "date": "2026-10-22",
+     "subject": "Settings: Remove the clipboard auto clear option",
+     "claude": true
+    },
+    {
+     "sha": "76b1cc273e59",
+     "date": "2026-10-22",
+     "subject": "Settings: Remove leftover network type, LTE icon and VoLTE shade strings",
+     "claude": true
+    },
+    {
+     "sha": "5047666d3931",
+     "date": "2026-10-21",
+     "subject": "Settings: Show clipboard auto-clear on the reachable privacy screen",
+     "claude": true
+    },
+    {
+     "sha": "c1b9563b8bcc",
+     "date": "2026-10-21",
+     "subject": "Settings: Remove status bar network type, LTE icon and VoLTE shade options",
+     "claude": true
+    },
+    {
+     "sha": "89a43f0c2a76",
+     "date": "2026-10-21",
+     "subject": "Settings: Drop the duplicate LineageOS version from About phone",
+     "claude": true
+    },
+    {
+     "sha": "f649f9e1f540",
+     "date": "2026-10-21",
+     "subject": "Settings: Add a toggle for VoLTE and VoWiFi in the shade",
+     "claude": true
+    },
+    {
+     "sha": "d607895671b4",
+     "date": "2026-10-21",
+     "subject": "Settings: Add theft protection, charging details, clipboard and LTE options",
+     "claude": true
+    },
+    {
+     "sha": "34eb105af998",
+     "date": "2026-10-20",
+     "subject": "Settings: Add keyboard space and network type icon toggles",
+     "claude": false
+    },
+    {
+     "sha": "9ecf5281795f",
+     "date": "2026-10-20",
+     "subject": "Settings: Add Russian translations for swipe to screenshot and timeouts",
+     "claude": false
+    },
+    {
+     "sha": "5bee30cf84e9",
+     "date": "2026-10-17",
+     "subject": "Reapply \"add support for disabling non-system apps\"",
+     "claude": false
+    },
+    {
+     "sha": "e0a5783df06d",
+     "date": "2026-10-17",
+     "subject": "Revert \"add support for disabling non-system apps\"",
+     "claude": false
+    },
+    {
+     "sha": "75987923b2cc",
+     "date": "2025-05-21",
+     "subject": "add support for disabling non-system apps",
+     "claude": false
+    },
+    {
+     "sha": "c430d17b25a6",
+     "date": "2026-10-14",
+     "subject": "Allow disabling left/right back gesture",
+     "claude": false
+    },
+    {
+     "sha": "482d54c78174",
+     "date": "2026-10-12",
+     "subject": "Settings: Add support for window ignore secure [2/2]",
+     "claude": false
+    }
+   ]
+  },
+  {
+   "path": "vendor/gboard",
+   "repo": "murikbmx/gboard",
+   "device": "all",
+   "url": "https://github.com/murikbmx/gboard",
+   "commits": [
+    {
+     "sha": "da7e3a329131",
+     "date": "2026-12-01",
+     "subject": "Auto-update GboardWu prebuilt from morphe-module releases",
+     "claude": true
+    },
+    {
+     "sha": "c78ab97fc01a",
+     "date": "2026-11-01",
+     "subject": "Update GboardWu 18.5.4 prebuilt (Gboard Patches v4.1.1)",
+     "claude": true
+    },
+    {
+     "sha": "3d5d0e83fe5c",
+     "date": "2026-10-31",
+     "subject": "Add GboardWu 18.5.4 prebuilt (Gboard Patches v4.1)",
+     "claude": true
+    }
+   ]
+  },
+  {
+   "path": "device/google/shusky",
+   "repo": "murikbmx/android_device_google_shusky",
+   "device": "shiba",
+   "url": "https://github.com/murikbmx/android_device_google_shusky",
+   "commits": [
+    {
+     "sha": "1677b85aea60",
+     "date": "2026-11-19",
+     "subject": "shiba: Drop microG for gmscompat",
+     "claude": true
+    },
+    {
+     "sha": "7391e48482b5",
+     "date": "2026-11-15",
+     "subject": "shiba: Enable the battery ring around the camera",
+     "claude": true
+    },
+    {
+     "sha": "79e070489f60",
+     "date": "2026-10-12",
+     "subject": "Enable MicroG support Enable GMS support in the build configuration.",
+     "claude": false
+    },
+    {
+     "sha": "fb5d1bcab989",
+     "date": "2026-03-17",
+     "subject": "Fix padding of statusbar",
+     "claude": false
+    }
+   ]
+  },
+  {
+   "path": "packages/apps/Contacts",
+   "repo": "murikbmx/android_packages_apps_Contacts",
+   "device": "all",
+   "url": "https://github.com/murikbmx/android_packages_apps_Contacts",
+   "commits": [
+    {
+     "sha": "d2bed01ba61c",
+     "date": "2026-11-19",
+     "subject": "Contacts: Don't show a black strip behind the navigation bar",
+     "claude": true
+    },
+    {
+     "sha": "17d83e87a109",
+     "date": "2026-11-19",
+     "subject": "Contacts: New adaptive launcher icon",
+     "claude": true
+    },
+    {
+     "sha": "81b7028dd8c0",
+     "date": "2026-11-19",
+     "subject": "Contacts: Material 3 filled text fields in the editor",
+     "claude": true
+    },
+    {
+     "sha": "71bd39f9f0fd",
+     "date": "2026-11-19",
+     "subject": "Contacts: Material 3 quick actions on the contact card",
+     "claude": true
+    },
+    {
+     "sha": "1bcec2e3ec57",
+     "date": "2026-11-19",
+     "subject": "Contacts: Tonal Material You letter tile avatars",
+     "claude": true
+    },
+    {
+     "sha": "b8d75e325d09",
+     "date": "2026-11-19",
+     "subject": "Contacts: Material 3 search pill and extended FAB on the main list",
+     "claude": true
+    },
+    {
+     "sha": "9a6f30c41fea",
+     "date": "2026-11-19",
+     "subject": "Contacts: Adopt Material You dynamic colors and DayNight themes",
+     "claude": true
+    },
+    {
+     "sha": "9ff30516381d",
+     "date": "2026-11-04",
+     "subject": "Contacts: Remove duplicate contacts and skip them on import",
+     "claude": true
+    },
+    {
+     "sha": "2a9a5180698a",
+     "date": "2026-10-26",
+     "subject": "Contacts: Export full-size contact photos to the gist",
+     "claude": true
+    },
+    {
+     "sha": "ad552c12bec3",
+     "date": "2026-10-25",
+     "subject": "Contacts: Add export to and import from a GitHub gist",
+     "claude": true
+    },
+    {
+     "sha": "e362709083c7",
+     "date": "2026-10-25",
+     "subject": "Contacts: Don't list the device account twice",
+     "claude": true
+    }
+   ]
+  },
+  {
+   "path": "packages/apps/Messaging",
+   "repo": "murikbmx/android_packages_apps_Messaging",
+   "device": "all",
+   "url": "https://github.com/murikbmx/android_packages_apps_Messaging",
+   "commits": [
+    {
+     "sha": "81729484dbf5",
+     "date": "2026-11-19",
+     "subject": "Messaging: New launcher and notification icons",
+     "claude": true
+    },
+    {
+     "sha": "0742361d875a",
+     "date": "2026-11-19",
+     "subject": "Messaging: Material 3 conversation list",
+     "claude": true
+    },
+    {
+     "sha": "3ab075455c76",
+     "date": "2026-11-19",
+     "subject": "Messaging: Material 3 dynamic color theme",
+     "claude": true
+    }
+   ]
+  },
+  {
+   "path": "device/google/zuma",
+   "repo": "murikbmx/android_device_google_zuma",
+   "device": "shiba",
+   "url": "https://github.com/murikbmx/android_device_google_zuma",
+   "commits": [
+    {
+     "sha": "32f13eaed3af",
+     "date": "2026-11-16",
+     "subject": "zuma: Add slow charging (5V, up to 2A) charging speed mode",
+     "claude": true
+    },
+    {
+     "sha": "c36918c3e962",
+     "date": "2026-10-31",
+     "subject": "zuma: Drop GboardWu inherit (moved to vendor/lineage)",
+     "claude": true
+    },
+    {
+     "sha": "b2910a116dd9",
+     "date": "2026-10-31",
+     "subject": "zuma: Inherit GboardWu",
+     "claude": true
+    },
+    {
+     "sha": "60e9ad377643",
+     "date": "2026-10-24",
+     "subject": "zuma: Ship GCamPhotosPreview",
+     "claude": true
+    },
+    {
+     "sha": "a34142223794",
+     "date": "2026-10-20",
+     "subject": "zuma: Disable regional restrictions",
+     "claude": true
+    },
+    {
+     "sha": "4fedad2199c7",
+     "date": "2026-10-20",
+     "subject": "Revert \"zuma: enable VoLTE, VoWiFi, Video Calling, VoNR, RCS & 5G for non-supported countries\"",
+     "claude": true
+    },
+    {
+     "sha": "913e9b831d57",
+     "date": "2026-05-06",
+     "subject": "zuma: inherit if available BCR Call Recording",
+     "claude": false
+    },
+    {
+     "sha": "5fc0d4a63220",
+     "date": "2026-10-12",
+     "subject": "zuma: enable VoLTE, VoWiFi, Video Calling, VoNR, RCS & 5G for non-supported countries",
+     "claude": false
+    }
+   ]
+  },
+  {
+   "path": "vendor/lineage",
+   "repo": "murikbmx/android_vendor_lineage",
+   "device": "all",
+   "url": "https://github.com/murikbmx/android_vendor_lineage",
+   "commits": [
+    {
+     "sha": "f64da27007ad",
+     "date": "2026-11-16",
+     "subject": "envsetup: Sync the kernel from a forked manifest when available",
+     "claude": true
+    },
+    {
+     "sha": "15cd83dc6a48",
+     "date": "2026-11-15",
+     "subject": "lineage: Add more ringtones, alarms and notification sounds",
+     "claude": true
+    },
+    {
+     "sha": "710cdd62b38c",
+     "date": "2026-11-15",
+     "subject": "lineage: Add the \"Big Adventure\" ringtone",
+     "claude": true
+    },
+    {
+     "sha": "2dc4333f3eaa",
+     "date": "2026-11-15",
+     "subject": "lineage: Add the \"Drop\" notification sounds",
+     "claude": true
+    },
+    {
+     "sha": "82b59c20d15f",
+     "date": "2026-10-31",
+     "subject": "common_mobile: Replace LatinIME with GboardWu",
+     "claude": true
+    },
+    {
+     "sha": "2ff4d2f5c636",
+     "date": "2026-10-26",
+     "subject": "Revert \"lineage: Switch to AOSPA's face unlock implementation\"",
+     "claude": false
+    },
+    {
+     "sha": "1542b31137e2",
+     "date": "2026-10-21",
+     "subject": "lineage: Enable App Lock",
+     "claude": true
+    },
+    {
+     "sha": "47febb01883a",
+     "date": "2026-03-09",
+     "subject": "Remove Aperture & Twelve",
+     "claude": false
+    },
+    {
+     "sha": "8dee86760389",
+     "date": "2026-02-26",
+     "subject": "Change default variant from 'userdebug' to 'user'",
+     "claude": false
+    },
+    {
+     "sha": "f99249e12504",
+     "date": "2025-09-22",
+     "subject": "config: Set all LINEAGE_BUILDTYPE to MODIFIED",
+     "claude": false
+    }
+   ]
+  },
+  {
+   "path": "packages/apps/LineageParts",
+   "repo": "murikbmx/android_packages_apps_LineageParts",
+   "device": "all",
+   "url": "https://github.com/murikbmx/android_packages_apps_LineageParts",
+   "commits": [
+    {
+     "sha": "2858b67c52c2",
+     "date": "2026-11-15",
+     "subject": "LineageParts: Add a \"Hidden\" battery style for the battery ring",
+     "claude": true
+    },
+    {
+     "sha": "ff74c8634a5e",
+     "date": "2026-11-15",
+     "subject": "LineageParts: Add battery ring settings to the status bar battery",
+     "claude": true
+    },
+    {
+     "sha": "c7782c11044c",
+     "date": "2026-11-10",
+     "subject": "LineageParts: Add battery charged sound",
+     "claude": true
+    },
+    {
+     "sha": "f56c6cd2a8cd",
+     "date": "2026-10-21",
+     "subject": "LineageParts: Add a long screenshot length setting",
+     "claude": true
+    }
+   ]
+  },
+  {
+   "path": "packages/modules/Permission",
+   "repo": "murikbmx/android_packages_modules_Permission",
+   "device": "all",
+   "url": "https://github.com/murikbmx/android_packages_modules_Permission",
+   "commits": [
+    {
+     "sha": "6a7f460ab18d",
+     "date": "2026-11-01",
+     "subject": "gmscompat: drop OTHER_SENSORS reference",
+     "claude": true
+    }
+   ]
+  },
+  {
+   "path": "packages/apps/Dialer",
+   "repo": "murikbmx/android_packages_apps_Dialer",
+   "device": "all",
+   "url": "https://github.com/murikbmx/android_packages_apps_Dialer",
+   "commits": [
+    {
+     "sha": "8c7605dccfc6",
+     "date": "2026-10-29",
+     "subject": "Dialer: Redesign incoming and in-call screens",
+     "claude": true
+    },
+    {
+     "sha": "a71429a226f2",
+     "date": "2026-10-26",
+     "subject": "Dialer: Fix call recording autostart restarting after manual stop",
+     "claude": true
+    }
+   ]
+  },
+  {
+   "path": "vendor/partner_gms",
+   "repo": "murikbmx/android_vendor_partner_gms",
+   "device": "all",
+   "url": "https://github.com/murikbmx/android_vendor_partner_gms",
+   "commits": [
+    {
+     "sha": "ecb2b712448e",
+     "date": "2026-10-29",
+     "subject": "vendorsetup: Use the prebuilt JDK when there is no system java",
+     "claude": true
+    },
+    {
+     "sha": "4138148bc7c8",
+     "date": "2026-10-08",
+     "subject": "Update FakeStore and GmsCore to v0.3.17.252432",
+     "claude": false
+    }
+   ]
+  },
+  {
+   "path": "vendor/google/shiba",
+   "repo": "murikbmx/proprietary_vendor_google_shiba",
+   "device": "shiba",
+   "url": "https://github.com/murikbmx/proprietary_vendor_google_shiba",
+   "commits": [
+    {
+     "sha": "1a13e13e02de",
+     "date": "2026-10-25",
+     "subject": "shiba: Disable x86_64 variants of rust prebuilts",
+     "claude": true
+    }
+   ]
+  },
+  {
+   "path": "external/calyx/GCamPhotosPreview",
+   "repo": "murikbmx/platform_external_calyx_GCamPhotosPreview",
+   "device": "all",
+   "url": "https://github.com/murikbmx/platform_external_calyx_GCamPhotosPreview",
+   "commits": [
+    {
+     "sha": "3c1296106971",
+     "date": "2026-10-24",
+     "subject": "GCamPhotosPreview: Add Soong build support",
+     "claude": true
+    }
+   ]
+  },
+  {
+   "path": "packages/apps/ThemePicker",
+   "repo": "murikbmx/android_packages_apps_ThemePicker",
+   "device": "all",
+   "url": "https://github.com/murikbmx/android_packages_apps_ThemePicker",
+   "commits": [
+    {
+     "sha": "560dd3b0c643",
+     "date": "2026-10-24",
+     "subject": "Revert \"ThemePicker: Add \"Full minimalism\" app icon style\"",
+     "claude": true
+    },
+    {
+     "sha": "bdc1e8f24ca7",
+     "date": "2026-10-23",
+     "subject": "ThemePicker: Add \"Full minimalism\" app icon style",
+     "claude": true
+    }
+   ]
+  },
+  {
+   "path": "build/make",
+   "repo": "murikbmx/android_build",
+   "device": "all",
+   "url": "https://github.com/murikbmx/android_build",
+   "commits": [
+    {
+     "sha": "ddac366ab5be",
+     "date": "2026-10-17",
+     "subject": "combo: Add cortex-a76 to known v8-2a cores",
+     "claude": false
+    }
+   ]
+  },
+  {
+   "path": "packages/modules/Bluetooth",
+   "repo": "murikbmx/android_packages_modules_Bluetooth",
+   "device": "all",
+   "url": "https://github.com/murikbmx/android_packages_modules_Bluetooth",
+   "commits": [
+    {
+     "sha": "3e7f68580d6f",
+     "date": "2026-10-14",
+     "subject": "Revert \"Bluetooth timeout feature\"",
+     "claude": false
+    },
+    {
+     "sha": "040301a44c29",
+     "date": "2026-10-12",
+     "subject": "Bluetooth timeout feature",
+     "claude": false
+    }
+   ]
+  },
+  {
+   "path": "packages/modules/Wifi",
+   "repo": "murikbmx/android_packages_modules_Wifi",
+   "device": "all",
+   "url": "https://github.com/murikbmx/android_packages_modules_Wifi",
+   "commits": [
+    {
+     "sha": "6f7dbd6e1978",
+     "date": "2026-10-14",
+     "subject": "Revert \"Wi-Fi timeout feature\"",
+     "claude": false
+    },
+    {
+     "sha": "b2a2f6fe4462",
+     "date": "2026-10-12",
+     "subject": "Wi-Fi timeout feature",
+     "claude": false
+    }
+   ]
+  }
+ ]
+}
