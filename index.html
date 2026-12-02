@@ -101,6 +101,11 @@
 <main class="wrap">
   <div class="highlights" id="highlights"></div>
   <div id="devices"></div>
+  <section class="info" id="modules" hidden>
+    <h2>Модули для root</h2>
+    <p class="meta">Подходят к обоим ядрам. Ставятся через приложение KernelSU-Next.</p>
+    <div class="highlights" id="mod-grid"></div>
+  </section>
   <section class="info" id="features" hidden>
     <h2>Что изменено по сравнению с LineageOS</h2>
     <div class="feat-grid" id="feat-grid"></div>
@@ -112,9 +117,9 @@
     <ol>
       <li>Сделай резервную копию данных. Нужен разблокированный загрузчик.</li>
       <li>Прошивка: загрузись в recovery → <i>Apply update → Apply from ADB</i> → <code>adb sideload lineage-24.0-*.zip</code>.</li>
-      <li>Ядро (AnyKernel3): прошей zip через recovery или менеджер KernelSU-Next / Kernel Flasher.</li>
+      <li>Ядро для Pixel 8 (AnyKernel3): прошей zip через recovery (<code>adb sideload</code>) или Kernel Flasher. Для Pad 5 ядро уже встроено в прошивку.</li>
       <li>Google Play: установи Google Play Services, Google Services Framework и Play Store как обычные приложения. GmsCompat запустит их в песочнице без системных прав.</li>
-      <li>Для root поставь приложение <a href="https://github.com/KernelSU-Next/KernelSU-Next/releases">KernelSU-Next</a>.</li>
+      <li>Для root поставь приложение KernelSU-Next, затем модули SUSFS и NoMount (ссылки в разделе <a href="#modules">«Модули для root»</a>).</li>
     </ol>
     <p class="note">Это неофициальные сборки. Всё, что ты прошиваешь, — на свой риск. Сверяй SHA-256 перед установкой.</p>
   </section>
@@ -156,6 +161,12 @@ function render(data) {
   }
   document.getElementById("highlights").innerHTML = (data.highlights || [])
     .map(h => `<div class="hl"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join("");
+  if (data.modules && data.modules.length) {
+    document.getElementById("modules").hidden = false;
+    document.getElementById("mod-grid").innerHTML = data.modules.map(m => `
+      <div class="hl"><h3>${esc(m.name)} <span class="meta mono">${esc(m.version)}</span></h3>
+        <p>${esc(m.desc)}</p><p style="margin-top:10px"><a class="btn" href="${esc(m.url)}">Скачать ↗</a></p></div>`).join("");
+  }
   if (data.features && data.features.length) {
     document.getElementById("features").hidden = false;
     document.getElementById("feat-grid").innerHTML = data.features.map(g =>

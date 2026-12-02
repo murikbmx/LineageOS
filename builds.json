@@ -1,11 +1,16 @@
 {
   "authors": [
-    { "name": "murikbmx", "url": "https://github.com/murikbmx" },
-    { "name": "Claude", "url": "https://claude.com/claude-code" }
+    {
+      "name": "murikbmx",
+      "url": "https://github.com/murikbmx"
+    },
+    {
+      "name": "Claude",
+      "url": "https://claude.com/claude-code"
+    }
   ],
   "github": "https://github.com/murikbmx",
   "manifest": "https://github.com/murikbmx/android/tree/gmscompat",
-
   "highlights": [
     {
       "title": "Sandboxed Google Play (gmscompat)",
@@ -13,14 +18,13 @@
     },
     {
       "title": "Root «из коробки» в ядре",
-      "text": "KernelSU-Next, SUSFS и NoMount встроены в ядро Xiaomi Pad 5. Для Pixel 8 есть отдельное ядро GKI 6.1.162-KSUN-SUSFS-NoMount."
+      "text": "KernelSU-Next, SUSFS и NoMount встроены в ядро Xiaomi Pad 5. Для Pixel 8 есть отдельное ядро zum 6.1.162 с оптимизациями Sultan."
     },
     {
       "title": "Подписано личными ключами",
       "text": "Сборки user, подписаны собственными ключами, тип сборки MODIFIED."
     }
   ],
-
   "features": [
     {
       "group": "Google и приложения",
@@ -78,7 +82,6 @@
       ]
     }
   ],
-
   "devices": [
     {
       "id": "shiba",
@@ -107,16 +110,43 @@
         ]
       },
       "kernel": {
-        "name": "GKI 6.1.162-KSUN-SUSFS-NoMount",
+        "name": "zum 6.1.162 Sultan-KSUN-SUSFS-NoMount",
         "version": "6.1.162",
-        "note": "Прошивка идёт со стоковым ядром GKI 6.1.162. Ядро с root ставится отдельно.",
-        "features": ["KernelSU-Next", "SUSFS", "NoMount"],
-        "source": "https://github.com/murikbmx/android_device_google_shiba_GKI-6.1.162",
-        "builds": []
+        "note": "База — ядро GKI из LineageOS 24.0 с оптимизациями Sultan. Прошивается поверх прошивки через AnyKernel3, подходит и для Pixel 8 Pro (husky).",
+        "features": [
+          "KernelSU-Next v3.4.2",
+          "SUSFS v2.4.0",
+          "NoMount v2.3.1",
+          "Оптимизации Sultan",
+          "LOS 24.0 GKI"
+        ],
+        "source": "https://github.com/murikbmx/android_kernel_google_zum",
+        "builds": [
+          {
+            "version": "zum-6.1.162-Sultan-KSUN-SUSFS-NoMount",
+            "date": "2026-12-03",
+            "size": "17 МиБ",
+            "type": "AnyKernel3 · shiba/husky",
+            "url": "https://github.com/murikbmx/LineageOS/releases/download/20261203/zum-6.1.162-Sultan-KSUN-SUSFS-NoMount_20261203.zip",
+            "sha256": "f339c2fe5dddae2d1072c928f4e27646144ce1b3672f680f567f63b1c5d68030",
+            "changelog": [
+              "KernelSU-Next обновлён до v3.4.2 (dev, поддержка SUSFS v2.4.0)",
+              "SUSFS обновлён до v2.4.0",
+              "NoMount обновлён до v2.3.1",
+              "Идентификатор ядра: стоковый LOS 24.0 (android14-6.1-2026-03_r26)"
+            ]
+          }
+        ]
       },
       "links": [
-        { "title": "Device tree", "url": "https://github.com/murikbmx/android_device_google_shusky/tree/gmscompat" },
-        { "title": "Ядро GKI", "url": "https://github.com/murikbmx/android_device_google_shiba_GKI-6.1.162" }
+        {
+          "title": "Device tree",
+          "url": "https://github.com/murikbmx/android_device_google_shusky/tree/gmscompat"
+        },
+        {
+          "title": "Ядро zum",
+          "url": "https://github.com/murikbmx/android_kernel_google_zum"
+        }
       ]
     },
     {
@@ -150,15 +180,49 @@
         "name": "Linux 4.14.357 KSUN-SUSFS-NoMount",
         "version": "4.14.357",
         "note": "Ядро встроено в прошивку, отдельно ставить его не нужно.",
-        "features": ["KernelSU-Next", "SUSFS v2.3.0", "NoMount v2.3.1", "Двойной тап для пробуждения (NT36523)"],
+        "features": [
+          "KernelSU-Next",
+          "SUSFS v2.3.0",
+          "NoMount v2.3.1",
+          "Двойной тап для пробуждения (NT36523)"
+        ],
         "source": "https://github.com/murikbmx/android_kernel_xiaomi_sm8150",
         "builds": []
       },
       "links": [
-        { "title": "Device tree", "url": "https://github.com/murikbmx/android_device_xiaomi_nabu" },
-        { "title": "Vendor", "url": "https://github.com/murikbmx/android_vendor_xiaomi_nabu" },
-        { "title": "Ядро", "url": "https://github.com/murikbmx/android_kernel_xiaomi_sm8150" }
+        {
+          "title": "Device tree",
+          "url": "https://github.com/murikbmx/android_device_xiaomi_nabu"
+        },
+        {
+          "title": "Vendor",
+          "url": "https://github.com/murikbmx/android_vendor_xiaomi_nabu"
+        },
+        {
+          "title": "Ядро",
+          "url": "https://github.com/murikbmx/android_kernel_xiaomi_sm8150"
+        }
       ]
+    }
+  ],
+  "modules": [
+    {
+      "name": "KernelSU-Next",
+      "version": "v3.4.2",
+      "desc": "Менеджер root: приложение для обоих ядер",
+      "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/latest"
+    },
+    {
+      "name": "SUSFS",
+      "version": "susfs4ksu-module",
+      "desc": "Модуль для скрытия root и управления SUSFS",
+      "url": "https://github.com/sidex15/susfs4ksu-module/releases/latest"
+    },
+    {
+      "name": "NoMount",
+      "version": "v2.3.1",
+      "desc": "Модуль NoMount: подключает модули без mount",
+      "url": "https://github.com/maxsteeel/nomount/releases/latest"
     }
   ]
 }
